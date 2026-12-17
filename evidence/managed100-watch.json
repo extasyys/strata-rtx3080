@@ -1,0 +1,128 @@
+{
+  "duration_s": 803.998,
+  "completed_range": [
+    5,
+    100
+  ],
+  "all": {
+    "n": 762,
+    "clock": {
+      "min": 1770,
+      "mean": 1892.185,
+      "median": 1890.0,
+      "max": 1920
+    },
+    "temp": {
+      "min": 57,
+      "mean": 72.055,
+      "median": 73.0,
+      "max": 75
+    },
+    "board_w": {
+      "min": 99.674,
+      "mean": 304.778,
+      "median": 311.674,
+      "max": 329.622
+    },
+    "gpu": {
+      "min": 0,
+      "mean": 93.816,
+      "median": 96.0,
+      "max": 99
+    },
+    "power_count": 248,
+    "power_pct": 32.546,
+    "hw_slow_count": 0,
+    "hw_slow_pct": 0.0,
+    "thermal_count": 3,
+    "thermal_pct": 0.394,
+    "brake_count": 0,
+    "brake_pct": 0.0,
+    "memory_mhz": {
+      "9361": 761,
+      "9611": 1
+    },
+    "pstate": {
+      "0": 1,
+      "2": 761
+    },
+    "limit_w": {
+      "340.0": 762
+    }
+  },
+  "before_final_completion": {
+    "n": 759,
+    "clock": {
+      "min": 1875,
+      "mean": 1892.312,
+      "median": 1890,
+      "max": 1920
+    },
+    "temp": {
+      "min": 57,
+      "mean": 72.099,
+      "median": 73,
+      "max": 75
+    },
+    "board_w": {
+      "min": 205.101,
+      "mean": 305.448,
+      "median": 311.719,
+      "max": 329.622
+    },
+    "gpu": {
+      "min": 0,
+      "mean": 94.186,
+      "median": 96,
+      "max": 99
+    },
+    "power_count": 248,
+    "power_pct": 32.675,
+    "hw_slow_count": 0,
+    "hw_slow_pct": 0.0,
+    "thermal_count": 3,
+    "thermal_pct": 0.395,
+    "brake_count": 0,
+    "brake_pct": 0.0,
+    "memory_mhz": {
+      "9361": 759
+    },
+    "pstate": {
+      "2": 759
+    },
+    "limit_w": {
+      "340.0": 759
+    }
+  },
+  "at_or_after_completion_n": 3,
+  "rss_mib": {
+    "first": 10945.27,
+    "last": 97.28,
+    "min": 97.28,
+    "max": 11084.19
+  },
+  "avail_mib": {
+    "first": 8077.43,
+    "last": 22075.44,
+    "min": 7987.41,
+    "max": 22075.44
+  },
+  "vram_mib": {
+    "first": 9625.03125,
+    "last": 1925.8671875,
+    "min": 1925.8671875,
+    "max": 9631.03125
+  },
+  "whole_device_read_change": {
+    "PhysicalDrive1": {
+      "count": 1033894,
+      "bytes": 4366610432,
+      "reported_read_time_counter": 338
+    },
+    "PhysicalDrive2": {
+      "count": 10306,
+      "bytes": 151529472,
+      "reported_read_time_counter": 5
+    }
+  }
+}

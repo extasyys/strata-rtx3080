@@ -1,0 +1,152 @@
+{
+  "trace": "profile-20261212-213350",
+  "frequency": 10000000,
+  "counts": {
+    "491": 187,
+    "29": 33,
+    "32": 89,
+    "424": 93,
+    "178": 30720,
+    "450": 27549,
+    "244": 3913,
+    "451": 27549,
+    "180": 41287,
+    "245": 6654,
+    "175": 1243,
+    "176": 1243,
+    "471": 91,
+    "27": 2
+  },
+  "header_pid_counts": {
+    "178": 21406,
+    "450": 22176,
+    "451": 26258,
+    "180": 37450,
+    "176": 1129,
+    "244": 162
+  },
+  "null_hw_child_rundowns": 2,
+  "device_count": 1,
+  "context_count": 2,
+  "hwqueue_count": 9,
+  "parent_queue_count": 11,
+  "active_handles_by_identity": {
+    "context": 0,
+    "queue": 0,
+    "parent": 6
+  },
+  "owned": {
+    "owned_178": 21406,
+    "owned_and_same_process_header_178": 21406,
+    "owned_450": 21406,
+    "owned_and_same_process_header_450": 21404,
+    "nonzero_status": 0,
+    "owned_451": 21406,
+    "owned_and_same_process_header_451": 20324,
+    "owned_180": 21568,
+    "owned_and_same_process_header_180": 20479,
+    "flag_preempted": 0,
+    "flag_timeout": 0,
+    "owned_244": 162,
+    "owned_and_same_process_header_244": 162
+  },
+  "pending_without_stop": 0,
+  "queue_start_to_stop_us": {
+    "178": {
+      "n": 21406,
+      "mean": 746.387,
+      "min": 38.6,
+      "p50": 107.5,
+      "p95": 7860.25,
+      "p99": 11224.62,
+      "max": 43678.7
+    },
+    "244": {
+      "n": 162,
+      "mean": 147.521,
+      "min": 7.5,
+      "p50": 116.1,
+      "p95": 384.08,
+      "p99": 525.318,
+      "max": 549.9
+    }
+  },
+  "normal_packet_elapsed_us_by_type": {
+    "0": {
+      "n": 21406,
+      "mean": 746.387,
+      "min": 38.6,
+      "p50": 107.5,
+      "p95": 7860.25,
+      "p99": 11224.62,
+      "max": 43678.7
+    }
+  },
+  "normal_packet_union_s": 14.58266,
+  "unique_fence_450_to_451_us": {
+    "n": 21406,
+    "mean": 729.926,
+    "min": 7.8,
+    "p50": 94.1,
+    "p95": 7846.6,
+    "p99": 11210.245,
+    "max": 43660.8
+  },
+  "queue_to_450_same_handle_and_fence_us": {
+    "n": 21406,
+    "mean": 12.556,
+    "min": 6.4,
+    "p50": 9.0,
+    "p95": 18.1,
+    "p99": 78.09,
+    "max": 494.4
+  },
+  "slow_windows": [
+    {
+      "request": 3,
+      "window": 59,
+      "whole": {
+        "total_us": 13144.1,
+        "with_packet_us": 12956.3,
+        "without_packet_us": 187.8
+      },
+      "host_waits_ge_500us": [
+        {
+          "blocked": {
+            "total_us": 2882.6,
+            "with_packet_us": 2882.6,
+            "without_packet_us": 0.0
+          },
+          "runnable": {
+            "total_us": 154.4,
+            "with_packet_us": 154.4,
+            "without_packet_us": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "window": 436,
+      "whole": {
+        "total_us": 17070.1,
+        "with_packet_us": 16656.1,
+        "without_packet_us": 414.0
+      },
+      "host_waits_ge_500us": [
+        {
+          "blocked": {
+            "total_us": 193.2,
+            "with_packet_us": 193.2,
+            "without_packet_us": 0.0
+          },
+          "runnable": {
+            "total_us": 4709.3,
+            "with_packet_us": 4709.3,
+            "without_packet_us": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

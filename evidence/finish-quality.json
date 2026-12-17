@@ -1,0 +1,314 @@
+{
+  "vendor": {
+    "image": [
+      "b0d4e9bca17a823753905d8aa49218fdb7f7fcad15318150362c542c8d4816f3"
+    ],
+    "bycase": {
+      "daily-code": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "code_and_asserts": 4,
+        "distinct_streams": 4,
+        "answer_tokens": 3277,
+        "generated": 7160,
+        "p50_ms": 10499.890500000001,
+        "speeds": {
+          "n": 4,
+          "minimum": 120.9,
+          "median": 191.35,
+          "mean": 180.575,
+          "maximum": 218.7,
+          "variance": 2041.5425,
+          "sd": 45.18343,
+          "p95": 217.74,
+          "p99": 218.508
+        }
+      },
+      "daily-reason": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "mentions_28_and_27": 4,
+        "distinct_streams": 4,
+        "answer_tokens": 3451,
+        "generated": 7511,
+        "p50_ms": 9971.2935,
+        "speeds": {
+          "n": 4,
+          "minimum": 165.1,
+          "median": 196.05,
+          "mean": 195.5,
+          "maximum": 224.8,
+          "variance": 1002.79333,
+          "sd": 31.66691,
+          "p95": 224.2,
+          "p99": 224.68
+        }
+      },
+      "lt-finish": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "distinct_streams": 4,
+        "answer_tokens": 10712,
+        "generated": 17651,
+        "p50_ms": 23455.658,
+        "speeds": {
+          "n": 4,
+          "minimum": 145.4,
+          "median": 184.25,
+          "mean": 175.95,
+          "maximum": 189.9,
+          "variance": 422.49667,
+          "sd": 20.55472,
+          "p95": 189.195,
+          "p99": 189.759
+        }
+      },
+      "step2": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "raw_json": 0,
+        "after_formatting": 4,
+        "distinct_streams": 2,
+        "answer_tokens": 68,
+        "generated": 90,
+        "p50_ms": 278.10699999999997,
+        "speeds": {
+          "n": 4,
+          "minimum": 147.0,
+          "median": 190.95,
+          "mean": 181.625,
+          "maximum": 197.6,
+          "variance": 542.8025,
+          "sd": 23.29812,
+          "p95": 196.67,
+          "p99": 197.414
+        }
+      },
+      "tool": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "function_and_args": 4,
+        "distinct_streams": 2,
+        "answer_tokens": 0,
+        "generated": 137,
+        "p50_ms": 452.424,
+        "speeds": {
+          "n": 4,
+          "minimum": 121.3,
+          "median": 171.05,
+          "mean": 165.15,
+          "maximum": 197.2,
+          "variance": 1022.23,
+          "sd": 31.97233,
+          "p95": 194.005,
+          "p99": 196.561
+        }
+      }
+    },
+    "overall": {
+      "generated": 32549,
+      "requests": 20,
+      "decode": 175.50888355665796,
+      "effective": 171.21864408331905,
+      "answer_rate": 92.09794527053826,
+      "wall_s": 190.10196100000002,
+      "request_ms": 9505.09805,
+      "new": 1916,
+      "reused": 876,
+      "prefill": 430.6585749606653,
+      "first_ms": 249.076355,
+      "first_text_ms": 4656.598974999997,
+      "stage": 1.4375,
+      "sync": 0.046,
+      "p50": 7.692,
+      "p95": 12.681009999999995,
+      "p99": 19.824723999999986,
+      "worst_gap": 235.2906,
+      "accepted_pct": 69.02921141710895,
+      "hit": 85.98,
+      "expert_pcie": 163599,
+      "gpu": 97.68794227277856,
+      "hard_faults": 96,
+      "faults": 375563,
+      "cpu_s": 1412.7501,
+      "io_reads": 490052,
+      "read_mib": 1973.5838241577148,
+      "rx_mib": 450851.73000000004,
+      "tx_mib": 70486.99,
+      "peak_ram_mib": 16545.93,
+      "min_free_mib": 6230.43,
+      "peak_vram_mib": 9623.03,
+      "peak_c": 74
+    },
+    "completion_counts": {
+      "stop": 16,
+      "tool_calls": 4
+    },
+    "distinct_requests": 5,
+    "cache_modes": {
+      "full-3451": 5,
+      "full-3636": 15
+    }
+  },
+  "release+split": {
+    "image": [
+      "18e63895f153c15cae50b7d3a0186e4ac5a59c1148d687b37a93cd2a366a18de"
+    ],
+    "bycase": {
+      "daily-code": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "code_and_asserts": 4,
+        "distinct_streams": 3,
+        "answer_tokens": 3343,
+        "generated": 7221,
+        "p50_ms": 8614.41,
+        "speeds": {
+          "n": 4,
+          "minimum": 197.1,
+          "median": 211.85,
+          "mean": 209.725,
+          "maximum": 218.1,
+          "variance": 102.33583,
+          "sd": 10.11612,
+          "p95": 218.04,
+          "p99": 218.088
+        }
+      },
+      "daily-reason": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "mentions_28_and_27": 4,
+        "distinct_streams": 4,
+        "answer_tokens": 3478,
+        "generated": 8267,
+        "p50_ms": 10007.4535,
+        "speeds": {
+          "n": 4,
+          "minimum": 213.2,
+          "median": 218.1,
+          "mean": 217.525,
+          "maximum": 220.7,
+          "variance": 9.87583,
+          "sd": 3.14258,
+          "p95": 220.355,
+          "p99": 220.631
+        }
+      },
+      "lt-finish": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "distinct_streams": 4,
+        "answer_tokens": 11404,
+        "generated": 21380,
+        "p50_ms": 29580.510000000002,
+        "speeds": {
+          "n": 4,
+          "minimum": 179.6,
+          "median": 182.5,
+          "mean": 182.55,
+          "maximum": 185.6,
+          "variance": 10.17,
+          "sd": 3.18904,
+          "p95": 185.51,
+          "p99": 185.582
+        }
+      },
+      "step2": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "raw_json": 1,
+        "after_formatting": 4,
+        "distinct_streams": 3,
+        "answer_tokens": 63,
+        "generated": 86,
+        "p50_ms": 280.8055,
+        "speeds": {
+          "n": 4,
+          "minimum": 159.4,
+          "median": 197.25,
+          "mean": 188.2,
+          "maximum": 198.9,
+          "variance": 369.44667,
+          "sd": 19.221,
+          "p95": 198.735,
+          "p99": 198.867
+        }
+      },
+      "tool": {
+        "count": 4,
+        "final": 4,
+        "usage": 4,
+        "function_and_args": 4,
+        "distinct_streams": 1,
+        "answer_tokens": 0,
+        "generated": 132,
+        "p50_ms": 421.77549999999997,
+        "speeds": {
+          "n": 4,
+          "minimum": 158.4,
+          "median": 197.05,
+          "mean": 188.2,
+          "maximum": 200.3,
+          "variance": 397.40667,
+          "sd": 19.93506,
+          "p95": 199.925,
+          "p99": 200.225
+        }
+      }
+    },
+    "overall": {
+      "generated": 37086,
+      "requests": 20,
+      "decode": 194.3700504714336,
+      "effective": 190.19929486865524,
+      "answer_rate": 93.79185419182352,
+      "wall_s": 194.98495000000003,
+      "request_ms": 9749.2475,
+      "new": 1880,
+      "reused": 912,
+      "prefill": 485.16129032258067,
+      "first_ms": 227.650495,
+      "first_text_ms": 5111.0327550000875,
+      "stage": 0.17149999999999999,
+      "sync": 0.3095,
+      "p50": 0.0746,
+      "p95": 11.774795000000001,
+      "p99": 13.378632000000001,
+      "worst_gap": 796.5195,
+      "accepted_pct": 70.18382625454007,
+      "hit": 85.765,
+      "expert_pcie": 158701,
+      "gpu": 96.94204387907887,
+      "hard_faults": 3,
+      "faults": 424039,
+      "cpu_s": 1550.9844,
+      "io_reads": 531431,
+      "read_mib": 2141.107261657715,
+      "rx_mib": 529827.65,
+      "tx_mib": 114560.18000000001,
+      "peak_ram_mib": 16491.56,
+      "min_free_mib": 6458.72,
+      "peak_vram_mib": 9631.03,
+      "peak_c": 75
+    },
+    "completion_counts": {
+      "stop": 16,
+      "tool_calls": 4
+    },
+    "distinct_requests": 5,
+    "cache_modes": {
+      "partial-3646": 5,
+      "full-3646": 15
+    }
+  }
+}

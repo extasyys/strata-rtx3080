@@ -1,0 +1,42 @@
+--- a/engine/src/kernels/cuda/verify_kernels.cu
++++ b/engine/src/kernels/cuda/verify_kernels.cu
+@@ -1167,6 +1167,22 @@
+         dst[i] = src[(size_t) idx * stride + i];
+ }
+ 
++// SM86 experiment: one 32-bit offset walk per expert. The source pointer
++// can refer to mapped host memory. No change to plan or admission targets.
++__global__ void fetch_pages_sm86(const unsigned long long* __restrict__ src,
++                                  const int32_t* __restrict__ n, uint4* __restrict__ dst,
++                                  unsigned per, const unsigned long long* __restrict__ dst2) {
++    const int count = *n;
++    const unsigned start = blockDim.x * blockIdx.x + threadIdx.x;
++    const unsigned stride = blockDim.x * gridDim.x;
++    for (int k = 0; k < count; ++k) {
++        const auto* __restrict__ source = reinterpret_cast<const uint4*>(src[k]);
++        const unsigned long long alt = dst2 ? dst2[k] : 0;
++        uint4* __restrict__ target = alt ? reinterpret_cast<uint4*>(alt) : dst + (size_t)k * per;
++        for (unsigned off = start; off < per; off += stride) target[off] = source[off];
++    }
++}
++
+ __global__ void fetch_blobs_kernel(const unsigned long long* __restrict__ src, const int32_t* __restrict__ n,
+                                    uint4* __restrict__ dst, long long per, const unsigned long long* __restrict__ dst2) {
+     const long long total = (long long) *n * per;
+@@ -1283,6 +1299,16 @@
+                  const unsigned long long* dst2) {
+     if (cap <= 0) return;
+     if (blob_bytes % 16 != 0) { std::fprintf(stderr, "fetch_blobs: blob size must be a multiple of 16\n"); std::exit(1); }
++    static const int blocks=[] {
++        const char* p = std::getenv("LOCALAI_FETCH_BLOCKS");
++        const int n = p ? std::atoi(p) : 0;
++        return (n==68 || n==136 || n==272 || n==384) ? n : 0;
++    }();
++    if (blocks && blob_bytes>0 && blob_bytes<=64*1024*1024) {
++        fetch_pages_sm86<<<blocks,256,0,(cudaStream_t) stream>>>(src,n,(uint4*) dst,(unsigned)(blob_bytes/16),dst2);
++        check("fetch_pages_sm86");
++        return;
++    }
+     fetch_blobs_kernel<<<48 * 8, 256, 0, (cudaStream_t) stream>>>(src, n, (uint4*) dst, (long long) (blob_bytes / 16), dst2);
+     check("fetch_blobs");
+ }

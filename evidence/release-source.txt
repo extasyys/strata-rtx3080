@@ -1,0 +1,2 @@
+Verified 2866 upstream engine files, 3 patch targets
+Source and CUDA archives verified. Source contains the patch.

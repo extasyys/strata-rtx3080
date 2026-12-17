@@ -1,0 +1,2 @@
+METER GPU req=2 count=328521 kernels=322581 dropped=0 span_us=2549019 busy_us=2190982 maxgap_us=7947 h2d=3704848384 d2h=3079619200 copy_us=270616
+METER GPU wait_union_us=136243 overlap_other_us=35819 wait_only_us=100424 other_union_us=2090557

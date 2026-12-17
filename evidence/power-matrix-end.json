@@ -1,0 +1,35 @@
+{
+  "n": 141,
+  "clock": {
+    "min": 1710,
+    "mean": 1849.362,
+    "median": 1860,
+    "max": 1905
+  },
+  "temp": {
+    "min": 64.94,
+    "mean": 73.344,
+    "median": 73.53,
+    "max": 75.84
+  },
+  "board_w": {
+    "min": 218.45,
+    "mean": 320.178,
+    "median": 323.43,
+    "max": 332.2
+  },
+  "gpu": {
+    "min": 25,
+    "mean": 97.688,
+    "median": 100,
+    "max": 100
+  },
+  "power_count": 139,
+  "power_pct": 98.582,
+  "hw_slow_count": 0,
+  "hw_slow_pct": 0.0,
+  "thermal_count": 1,
+  "thermal_pct": 0.709,
+  "brake_count": 0,
+  "brake_pct": 0.0
+}

@@ -1,0 +1,1119 @@
+{
+  "all": {
+    "n": 2179,
+    "clock": {
+      "min": 1890,
+      "mean": 1910.707,
+      "median": 1905,
+      "max": 1920
+    },
+    "temp": {
+      "min": 57,
+      "mean": 66.442,
+      "median": 67,
+      "max": 72
+    },
+    "board_w": {
+      "min": 201.137,
+      "mean": 291.317,
+      "median": 299.17,
+      "max": 323.274
+    },
+    "gpu": {
+      "min": 80,
+      "mean": 98.067,
+      "median": 98,
+      "max": 100
+    },
+    "power_count": 374,
+    "power_pct": 17.164,
+    "hw_slow_count": 0,
+    "hw_slow_pct": 0.0,
+    "thermal_count": 0,
+    "thermal_pct": 0.0,
+    "brake_count": 0,
+    "brake_pct": 0.0
+  },
+  "by_arm": {
+    "vendor": {
+      "n": 1133,
+      "clock": {
+        "min": 1890,
+        "mean": 1911.064,
+        "median": 1905,
+        "max": 1920
+      },
+      "temp": {
+        "min": 59,
+        "mean": 66.087,
+        "median": 66,
+        "max": 71
+      },
+      "board_w": {
+        "min": 201.137,
+        "mean": 284.258,
+        "median": 292.018,
+        "max": 323.274
+      },
+      "gpu": {
+        "min": 91,
+        "mean": 98.201,
+        "median": 98,
+        "max": 100
+      },
+      "power_count": 250,
+      "power_pct": 22.065,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    "release+split": {
+      "n": 1046,
+      "clock": {
+        "min": 1905,
+        "mean": 1910.32,
+        "median": 1905.0,
+        "max": 1920
+      },
+      "temp": {
+        "min": 57,
+        "mean": 66.826,
+        "median": 67.0,
+        "max": 72
+      },
+      "board_w": {
+        "min": 203.917,
+        "mean": 298.962,
+        "median": 301.35,
+        "max": 318.675
+      },
+      "gpu": {
+        "min": 80,
+        "mean": 97.921,
+        "median": 98.0,
+        "max": 99
+      },
+      "power_count": 124,
+      "power_pct": 11.855,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    }
+  },
+  "requests": [
+    {
+      "name": "daily_00_release-split",
+      "arm": "release+split",
+      "case": "daily-code",
+      "speed": 197.6,
+      "mode": "full",
+      "slots": 3504,
+      "stage": 0.16,
+      "n": 63,
+      "clock": {
+        "min": 1920,
+        "mean": 1920,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 57,
+        "mean": 60.286,
+        "median": 60,
+        "max": 62
+      },
+      "board_w": {
+        "min": 203.917,
+        "mean": 285.564,
+        "median": 291.002,
+        "max": 299.994
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.968,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 0,
+      "power_pct": 0.0,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_00_release-split",
+      "arm": "release+split",
+      "case": "daily-reason",
+      "speed": 200.4,
+      "mode": "full",
+      "slots": 3504,
+      "stage": 0.15,
+      "n": 80,
+      "clock": {
+        "min": 1920,
+        "mean": 1920,
+        "median": 1920.0,
+        "max": 1920
+      },
+      "temp": {
+        "min": 60,
+        "mean": 63.538,
+        "median": 64.0,
+        "max": 65
+      },
+      "board_w": {
+        "min": 262.545,
+        "mean": 300.327,
+        "median": 303.306,
+        "max": 310.678
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.975,
+        "median": 98.0,
+        "max": 98
+      },
+      "power_count": 3,
+      "power_pct": 3.75,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_00_release-split",
+      "arm": "release+split",
+      "case": "daily-lt",
+      "speed": 155.7,
+      "mode": "full",
+      "slots": 3504,
+      "stage": 0.22,
+      "n": 119,
+      "clock": {
+        "min": 1905,
+        "mean": 1917.605,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 63,
+        "mean": 65.487,
+        "median": 66,
+        "max": 67
+      },
+      "board_w": {
+        "min": 270.587,
+        "mean": 291.826,
+        "median": 293.874,
+        "max": 304.862
+      },
+      "gpu": {
+        "min": 80,
+        "mean": 97.655,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 0,
+      "power_pct": 0.0,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_00_vendor",
+      "arm": "vendor",
+      "case": "daily-code",
+      "speed": 145.3,
+      "mode": "full",
+      "slots": 3422,
+      "stage": 4.4,
+      "n": 99,
+      "clock": {
+        "min": 1920,
+        "mean": 1920,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 59,
+        "mean": 61.354,
+        "median": 62,
+        "max": 64
+      },
+      "board_w": {
+        "min": 201.137,
+        "mean": 248.213,
+        "median": 249.773,
+        "max": 268.762
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98.354,
+        "median": 98,
+        "max": 99
+      },
+      "power_count": 0,
+      "power_pct": 0.0,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_00_vendor",
+      "arm": "vendor",
+      "case": "daily-reason",
+      "speed": 163.6,
+      "mode": "full",
+      "slots": 3422,
+      "stage": 2.69,
+      "n": 125,
+      "clock": {
+        "min": 1905,
+        "mean": 1917.96,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 60,
+        "mean": 63.824,
+        "median": 64,
+        "max": 67
+      },
+      "board_w": {
+        "min": 225.478,
+        "mean": 268.777,
+        "median": 267.817,
+        "max": 306.333
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98.336,
+        "median": 98,
+        "max": 99
+      },
+      "power_count": 16,
+      "power_pct": 12.8,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_00_vendor",
+      "arm": "vendor",
+      "case": "daily-lt",
+      "speed": 166.4,
+      "mode": "full",
+      "slots": 3422,
+      "stage": 0.05,
+      "n": 95,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 63,
+        "mean": 67.642,
+        "median": 68,
+        "max": 69
+      },
+      "board_w": {
+        "min": 267.532,
+        "mean": 302.481,
+        "median": 306.531,
+        "max": 314.671
+      },
+      "gpu": {
+        "min": 96,
+        "mean": 97.958,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 14,
+      "power_pct": 14.737,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_01_vendor",
+      "arm": "vendor",
+      "case": "daily-code",
+      "speed": 143.8,
+      "mode": "full",
+      "slots": 3467,
+      "stage": 4.19,
+      "n": 97,
+      "clock": {
+        "min": 1920,
+        "mean": 1920,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 60,
+        "mean": 62.443,
+        "median": 63,
+        "max": 64
+      },
+      "board_w": {
+        "min": 212.025,
+        "mean": 249.921,
+        "median": 250.602,
+        "max": 273.591
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98.753,
+        "median": 99,
+        "max": 100
+      },
+      "power_count": 0,
+      "power_pct": 0.0,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_01_vendor",
+      "arm": "vendor",
+      "case": "daily-reason",
+      "speed": 152.1,
+      "mode": "full",
+      "slots": 3467,
+      "stage": 3.5,
+      "n": 107,
+      "clock": {
+        "min": 1905,
+        "mean": 1919.019,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 62,
+        "mean": 64.598,
+        "median": 65,
+        "max": 66
+      },
+      "board_w": {
+        "min": 235.606,
+        "mean": 265.515,
+        "median": 266.064,
+        "max": 279.689
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98.383,
+        "median": 98,
+        "max": 100
+      },
+      "power_count": 6,
+      "power_pct": 5.607,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_01_vendor",
+      "arm": "vendor",
+      "case": "daily-lt",
+      "speed": 159.7,
+      "mode": "full",
+      "slots": 3467,
+      "stage": 0.04,
+      "n": 120,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905.0,
+        "max": 1905
+      },
+      "temp": {
+        "min": 65,
+        "mean": 67.7,
+        "median": 68.0,
+        "max": 70
+      },
+      "board_w": {
+        "min": 221.784,
+        "mean": 297.796,
+        "median": 306.292,
+        "max": 317.642
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 98.008,
+        "median": 98.0,
+        "max": 99
+      },
+      "power_count": 28,
+      "power_pct": 23.333,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_01_release-split",
+      "arm": "release+split",
+      "case": "daily-code",
+      "speed": 198.6,
+      "mode": "full",
+      "slots": 3435,
+      "stage": 0.16,
+      "n": 85,
+      "clock": {
+        "min": 1905,
+        "mean": 1917.176,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 62,
+        "mean": 65.271,
+        "median": 66,
+        "max": 67
+      },
+      "board_w": {
+        "min": 221.33,
+        "mean": 293.278,
+        "median": 297.366,
+        "max": 306.862
+      },
+      "gpu": {
+        "min": 91,
+        "mean": 97.941,
+        "median": 98,
+        "max": 99
+      },
+      "power_count": 6,
+      "power_pct": 7.059,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_01_release-split",
+      "arm": "release+split",
+      "case": "daily-reason",
+      "speed": 205.7,
+      "mode": "full",
+      "slots": 3435,
+      "stage": 0.13,
+      "n": 89,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 66,
+        "mean": 67.652,
+        "median": 68,
+        "max": 69
+      },
+      "board_w": {
+        "min": 263.974,
+        "mean": 299.62,
+        "median": 302.348,
+        "max": 306.193
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 9,
+      "power_pct": 10.112,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_01_release-split",
+      "arm": "release+split",
+      "case": "daily-lt",
+      "speed": 159.3,
+      "mode": "full",
+      "slots": 3435,
+      "stage": 0.27,
+      "n": 99,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 68,
+        "mean": 69.141,
+        "median": 69,
+        "max": 70
+      },
+      "board_w": {
+        "min": 267.873,
+        "mean": 301.755,
+        "median": 303.155,
+        "max": 312.392
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.919,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 4,
+      "power_pct": 4.04,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_02_vendor",
+      "arm": "vendor",
+      "case": "daily-code",
+      "speed": 206.4,
+      "mode": "full",
+      "slots": 3498,
+      "stage": 0.04,
+      "n": 78,
+      "clock": {
+        "min": 1905,
+        "mean": 1915.769,
+        "median": 1920.0,
+        "max": 1920
+      },
+      "temp": {
+        "min": 62,
+        "mean": 65.5,
+        "median": 66.0,
+        "max": 67
+      },
+      "board_w": {
+        "min": 225.03,
+        "mean": 294.974,
+        "median": 299.879,
+        "max": 309.101
+      },
+      "gpu": {
+        "min": 91,
+        "mean": 97.936,
+        "median": 98.0,
+        "max": 99
+      },
+      "power_count": 3,
+      "power_pct": 3.846,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_02_vendor",
+      "arm": "vendor",
+      "case": "daily-reason",
+      "speed": 209.3,
+      "mode": "full",
+      "slots": 3498,
+      "stage": 0.04,
+      "n": 44,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905.0,
+        "max": 1905
+      },
+      "temp": {
+        "min": 64,
+        "mean": 67.659,
+        "median": 68.0,
+        "max": 68
+      },
+      "board_w": {
+        "min": 265.382,
+        "mean": 298.761,
+        "median": 303.636,
+        "max": 311.278
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98,
+        "median": 98.0,
+        "max": 98
+      },
+      "power_count": 4,
+      "power_pct": 9.091,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_02_vendor",
+      "arm": "vendor",
+      "case": "daily-lt",
+      "speed": 159.4,
+      "mode": "full",
+      "slots": 3498,
+      "stage": 0.05,
+      "n": 107,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 66,
+        "mean": 69.178,
+        "median": 69,
+        "max": 71
+      },
+      "board_w": {
+        "min": 269.593,
+        "mean": 304.978,
+        "median": 307.683,
+        "max": 320.091
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.963,
+        "median": 98,
+        "max": 99
+      },
+      "power_count": 20,
+      "power_pct": 18.692,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_02_release-split",
+      "arm": "release+split",
+      "case": "daily-code",
+      "speed": 200.7,
+      "mode": "full",
+      "slots": 3534,
+      "stage": 0.15,
+      "n": 51,
+      "clock": {
+        "min": 1920,
+        "mean": 1920,
+        "median": 1920,
+        "max": 1920
+      },
+      "temp": {
+        "min": 63,
+        "mean": 64.922,
+        "median": 65,
+        "max": 66
+      },
+      "board_w": {
+        "min": 224.851,
+        "mean": 290.81,
+        "median": 296.466,
+        "max": 302.605
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.941,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 0,
+      "power_pct": 0.0,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_02_release-split",
+      "arm": "release+split",
+      "case": "daily-reason",
+      "speed": 199.8,
+      "mode": "full",
+      "slots": 3534,
+      "stage": 0.15,
+      "n": 77,
+      "clock": {
+        "min": 1905,
+        "mean": 1906.558,
+        "median": 1905,
+        "max": 1920
+      },
+      "temp": {
+        "min": 64,
+        "mean": 67.494,
+        "median": 68,
+        "max": 69
+      },
+      "board_w": {
+        "min": 250.779,
+        "mean": 301.904,
+        "median": 307.681,
+        "max": 313.633
+      },
+      "gpu": {
+        "min": 98,
+        "mean": 98,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 4,
+      "power_pct": 5.195,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_02_release-split",
+      "arm": "release+split",
+      "case": "daily-lt",
+      "speed": 163.9,
+      "mode": "full",
+      "slots": 3534,
+      "stage": 0.24,
+      "n": 123,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 68,
+        "mean": 69.447,
+        "median": 69,
+        "max": 71
+      },
+      "board_w": {
+        "min": 275.887,
+        "mean": 305.12,
+        "median": 307.549,
+        "max": 316.282
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 98,
+        "median": 98,
+        "max": 99
+      },
+      "power_count": 14,
+      "power_pct": 11.382,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_03_release-split",
+      "arm": "release+split",
+      "case": "daily-code",
+      "speed": 198.3,
+      "mode": "full",
+      "slots": 3435,
+      "stage": 0.14,
+      "n": 86,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905.0,
+        "max": 1905
+      },
+      "temp": {
+        "min": 63,
+        "mean": 65.628,
+        "median": 66.0,
+        "max": 68
+      },
+      "board_w": {
+        "min": 216.777,
+        "mean": 294.2,
+        "median": 296.7155,
+        "max": 309.084
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.942,
+        "median": 98.0,
+        "max": 98
+      },
+      "power_count": 4,
+      "power_pct": 4.651,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_03_release-split",
+      "arm": "release+split",
+      "case": "daily-reason",
+      "speed": 202.8,
+      "mode": "full",
+      "slots": 3435,
+      "stage": 0.15,
+      "n": 55,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 66,
+        "mean": 68.291,
+        "median": 68,
+        "max": 69
+      },
+      "board_w": {
+        "min": 266.866,
+        "mean": 304.452,
+        "median": 308.757,
+        "max": 314.299
+      },
+      "gpu": {
+        "min": 84,
+        "mean": 97.745,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 14,
+      "power_pct": 25.455,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_03_release-split",
+      "arm": "release+split",
+      "case": "daily-lt",
+      "speed": 158.1,
+      "mode": "full",
+      "slots": 3435,
+      "stage": 0.25,
+      "n": 119,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 68,
+        "mean": 70.269,
+        "median": 70,
+        "max": 72
+      },
+      "board_w": {
+        "min": 274.423,
+        "mean": 309.651,
+        "median": 312.489,
+        "max": 318.675
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 97.975,
+        "median": 98,
+        "max": 98
+      },
+      "power_count": 66,
+      "power_pct": 55.462,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_03_vendor",
+      "arm": "vendor",
+      "case": "daily-code",
+      "speed": 199.0,
+      "mode": "full",
+      "slots": 3510,
+      "stage": 0.03,
+      "n": 86,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905.0,
+        "max": 1905
+      },
+      "temp": {
+        "min": 62,
+        "mean": 65.616,
+        "median": 66.0,
+        "max": 68
+      },
+      "board_w": {
+        "min": 212.264,
+        "mean": 292.197,
+        "median": 295.023,
+        "max": 314.932
+      },
+      "gpu": {
+        "min": 95,
+        "mean": 97.872,
+        "median": 98.0,
+        "max": 99
+      },
+      "power_count": 8,
+      "power_pct": 9.302,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_03_vendor",
+      "arm": "vendor",
+      "case": "daily-reason",
+      "speed": 213.3,
+      "mode": "full",
+      "slots": 3510,
+      "stage": 0.06,
+      "n": 67,
+      "clock": {
+        "min": 1890,
+        "mean": 1904.552,
+        "median": 1905,
+        "max": 1905
+      },
+      "temp": {
+        "min": 64,
+        "mean": 68.97,
+        "median": 69,
+        "max": 70
+      },
+      "board_w": {
+        "min": 273.834,
+        "mean": 309.784,
+        "median": 312.624,
+        "max": 320.981
+      },
+      "gpu": {
+        "min": 96,
+        "mean": 98.164,
+        "median": 98,
+        "max": 99
+      },
+      "power_count": 49,
+      "power_pct": 73.134,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    },
+    {
+      "name": "daily_03_vendor",
+      "arm": "vendor",
+      "case": "daily-lt",
+      "speed": 158.5,
+      "mode": "full",
+      "slots": 3510,
+      "stage": 1.38,
+      "n": 108,
+      "clock": {
+        "min": 1905,
+        "mean": 1905,
+        "median": 1905.0,
+        "max": 1905
+      },
+      "temp": {
+        "min": 67,
+        "mean": 69.944,
+        "median": 70.0,
+        "max": 71
+      },
+      "board_w": {
+        "min": 262.116,
+        "mean": 297.225,
+        "median": 295.892,
+        "max": 323.274
+      },
+      "gpu": {
+        "min": 97,
+        "mean": 98.454,
+        "median": 98.0,
+        "max": 100
+      },
+      "power_count": 102,
+      "power_pct": 94.444,
+      "hw_slow_count": 0,
+      "hw_slow_pct": 0.0,
+      "thermal_count": 0,
+      "thermal_pct": 0.0,
+      "brake_count": 0,
+      "brake_pct": 0.0
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+--- a/engine/src/program/generate.cpp
++++ b/engine/src/program/generate.cpp
+@@ -2614,6 +2614,35 @@
+     std::thread th_;   // last: started once the members above exist
+ };
+ 
++// Keep exactly the stock synchronous visibility boundary. Only the OS
++// thread lifetime changes. Each round is joined before its captures die.
++class Sm86AdaptFence {
++    JobThread* worker_ = nullptr;
++    std::thread thread_;
++public:
++    Sm86AdaptFence() = default;
++    Sm86AdaptFence(const Sm86AdaptFence&) = delete;
++    ~Sm86AdaptFence() { if (joinable()) join(); }
++    void start(JobThread* worker, std::function<void()> fn) {
++        if (worker) {
++            worker_ = worker;
++            worker_->post(std::move(fn));
++        } else {
++            thread_ = std::thread([f=std::move(fn)] {
++                strata::platform::name_this_thread("strata-adapt");
++                strata::aux_cpus::pin_current_thread();
++                f();
++            });
++        }
++    }
++    bool joinable() const { return worker_ != nullptr || thread_.joinable(); }
++    void join() {
++        if (!worker_) { thread_.join(); return; }
++        worker_->wait();
++        worker_ = nullptr;
++    }
++};
++
+ // ---- --serve's conversation cache.  A chat or an agent sends the whole conversation again with every request, and
+ // reading it again is what made a long session wait minutes for every turn.  What a sequence leaves behind splits in
+ // two, and only one half needs copying:
+@@ -16548,6 +16577,13 @@
+         strata::program::AdaptiveCopyRange a_rng;   // the batch being copied in (a_copy_in), and where the next one starts
+         std::vector<AHome> ahomes;   // [0] = CUDA0's cache, [k] = layer split stage k's
+         std::unique_ptr<JobThread> ajob;
++        std::unique_ptr<JobThread> sm86_adapt;
++        if (const char* flag = std::getenv("LOCALAI_WORKER"); flag && *flag == '1' &&
++            !multi_gpu && !peer.valid() && !remote_opt && !pipe && o.batch == 0 &&
++            !drive.d.usage.empty() && !o.adapt_async) {
++            sm86_adapt = std::make_unique<JobThread>();
++            std::fprintf(stderr, "LocalAI: persistent worker for synchronized expert updates\n");
++        }
+         // the arena mode (srcp == &arena_src): every expert is in the arena already, so a round is a copy in only - no
+         // exchange buffers, no RAM moves (see a_arena below)
+         const bool a_arena = srcp == &arena_src;
+@@ -24667,12 +24703,12 @@
+                     if (mtp.top2(a) == outv[(size_t) a]) ++t2_hit[a];
+                 }
+                 const Clock::time_point tw1 = Clock::now();
+-                std::thread adapt_thr;   // the adaptive tier beside the commit and the draft (as in generate)
+                 bool adapt_ok = true;
++                Sm86AdaptFence adapt_thr;
+                 // (--adapt-async 1: the asynchronous tier above instead, ticked before the window)
+                 if (!drive.d.usage.empty() && !ajob && pending.empty() && ((rounds + 1) % o.adapt_iv(rounds)) == 0) {
+                     auto usnap = snapshot_usage();
+-                    adapt_thr = std::thread([&, u = std::move(usnap)] { strata::platform::name_this_thread("strata-adapt"); strata::aux_cpus::pin_current_thread(); adapt_ok = adapt(u); });
++                    adapt_thr.start(sm86_adapt.get(), [&, u=std::move(usnap)] { adapt_ok = adapt(u); });
+                 }
+                 if (!ver.commit(a + 1, err)) {
+                     exit_if_gpu_fatal(err);
+--- a/engine/src/ngram/ple_reader.cpp
++++ b/engine/src/ngram/ple_reader.cpp
+@@ -3,6 +3,13 @@
+ #include "strata/platform/aux_cpus.hpp"
+ #include "strata/core/progress.hpp"   // #4682: a completed table read is progress for the serve watchdog
+ 
++#include <cstdlib>
++#if defined(_WIN32)
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#endif
+ #include <algorithm>
+ #include <chrono>
+ #include <condition_variable>
+@@ -156,6 +163,12 @@
+     }
+ 
+     bool pump() {
++        static const bool short_io = [] {
++            const char* p = std::getenv("LOCALAI_PLE_SHORT");
++            return p && *p == '1';
++        }();
++        // Keep the existing worker pool for bulk prefill.
++        const bool local = short_io && threaded && queue.size() <= 48;
+         while (!queue.empty() && !free_slots.empty()) {
+             const uint32_t s = free_slots.back();
+             free_slots.pop_back();
+@@ -164,7 +177,7 @@
+             Job& j = inflight[s];
+             j.issued_us = now_us();
+             std::string kerr;             // a keep-alive read that cannot go out must not fail the reader
+-            if (!file.submit(j.offset, slot_buf(s), j.length, s, j.keepalive ? kerr : error)) {
++            if (!file.submit(j.offset, slot_buf(s), j.length, s, j.keepalive ? kerr : error, local)) {
+                 if (j.keepalive) {                 // no more of them: the SSD may sleep as before
+                     keep_us = 0;
+                     j.keepalive = false;
+@@ -375,7 +388,21 @@
+     impl_->threaded = io_thread;
+     if (io_thread) {
+         try {
+-            impl_->worker = std::thread([this] { strata::aux_cpus::pin_current_thread(); impl_->worker_loop(); });
++            impl_->worker = std::thread([this] {
++                strata::aux_cpus::pin_current_thread();
++#if defined(_WIN32)
++                // 9800X3D: avoid the host (0), seven expert workers (even
++                // CPUs) and the swap job (15). Only the IOCP reader changes.
++                const char* flag = std::getenv("LOCALAI_PLE_SMT");
++                DWORD_PTR proc = 0, sys = 0;
++                if (flag && *flag == '1' && GetProcessAffinityMask(GetCurrentProcess(), &proc, &sys)
++                    && sys == 0xffff && (proc & 0x2aa8) != 0) {
++                    const auto ok = SetThreadAffinityMask(GetCurrentThread(), proc & 0x2aa8);
++                    if (ok) SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
++                }
++#endif
++                impl_->worker_loop();
++            });
+         } catch (const std::exception& e) {
+             err = std::string("PleReader: cannot create I/O worker: ") + e.what();
+             close();
+--- a/engine/src/kernels/cuda/cvec.cu
++++ b/engine/src/kernels/cuda/cvec.cu
+@@ -4,6 +4,7 @@
+ #include <cuda_runtime.h>
+ 
+ #include <stdexcept>
++#include <cstdlib>
+ 
+ namespace strata::kernels {
+ namespace {
+@@ -43,10 +44,20 @@
+ __device__ __forceinline__ float sigmoidf_(float x) { return 1.0f / (1.0f + __expf(-x)); }
+ 
+ // one block per (stream, token): the pending write, then h . v over the stream, then the update
++// RTX 3080: eight 256-wide loads for the 2048-element stream.
++// Preserve the original FMA sequence, warp reduction and live on/off flag.
++template<bool Fixed = false>
+ __global__ void cvec_kernel(float* __restrict__ R, const float* __restrict__ dir, const float* __restrict__ s_l,
+                             const int* __restrict__ on, int mode, int64_t layer, int n, int hc, int64_t r_ld,
+                             const float* __restrict__ bo, int64_t bo_ld, const float* __restrict__ inj,
+                             int64_t inj_ld, int write) {
++    constexpr int K = Fixed ? 8 : MAXK;
++    if constexpr (Fixed) {
++        n = 2048;
++        hc = 4;
++        mode = 0;
++        write = 1;
++    }
+     const int c = blockIdx.x;
+     const int64_t t = blockIdx.y;
+     float* r = R + t * r_ld + (int64_t) c * n;
+@@ -56,10 +67,10 @@
+     const float* v = dir + layer * n;
+     const float w = write ? 2.0f * sigmoidf_(inj[t * inj_ld + c] / (float) hc) : 0.0f;
+     const float* b = write ? bo + t * bo_ld : nullptr;
+-    float x[MAXK];
++    float x[K];
+     float dot = 0.0f;
+ #pragma unroll
+-    for (int k = 0; k < MAXK; ++k) {
++    for (int k = 0; k < K; ++k) {
+         const int d = threadIdx.x + k * THREADS;
+         if (d < n) {
+             float xv = r[d];
+@@ -84,7 +95,7 @@
+         dot = part[0] * s;   // s (h . v)
+     }
+ #pragma unroll
+-    for (int k = 0; k < MAXK; ++k) {
++    for (int k = 0; k < K; ++k) {
+         const int d = threadIdx.x + k * THREADS;
+         if (d < n) {
+             float xv = x[k];
+@@ -165,7 +176,15 @@
+     const DevTables& t = g_dev[cur_device()];
+     if (t.dir == nullptr) throw std::runtime_error("cvec_apply: the control vector is not on this device (cvec_replicate)");
+     const dim3 grid((unsigned) g_cvec.hc, (unsigned) T);
+-    cvec_kernel<<<grid, THREADS, 0, (cudaStream_t) stream>>>(R, t.dir, t.s, t.on, g_cvec.mode, layer,
++    static const bool sm86 = [] {
++        const char* v = std::getenv("LOCALAI_CVEC");
++        return v && v[0] == '1';
++    }();
++    if (sm86 && write && g_cvec.n_embd == 2048 && g_cvec.hc == 4 && g_cvec.mode == 0) {
++        cvec_kernel<true><<<grid, THREADS, 0, (cudaStream_t) stream>>>(R, t.dir, t.s, t.on, 0, layer,
++                                            2048, 4, r_ld, bo, bo_ld, inj, inj_ld, 1);
++    } else
++        cvec_kernel<false><<<grid, THREADS, 0, (cudaStream_t) stream>>>(R, t.dir, t.s, t.on, g_cvec.mode, layer,
+                                                             (int) g_cvec.n_embd, (int) g_cvec.hc, r_ld, bo, bo_ld,
+                                                             inj, inj_ld, write ? 1 : 0);
+     if (cudaPeekAtLastError() != cudaSuccess) throw std::runtime_error("cvec_apply: launch failed");
+--- a/engine/src/core/expert_source.cpp
++++ b/engine/src/core/expert_source.cpp
+@@ -4879,8 +4879,16 @@
+     const bool requested = rotate_env && std::strcmp(rotate_env, "1") == 0;
+     // layers of several block sizes (a GGUF's mixed i-quants): spares of every size, see ExchangeStorage
+     bounce = std::max<int64_t>(0, std::min(bounce, n));
+-    const uint64_t rotate_total = detail::ExchangeStorage::exchange_bytes_needed(layer_blob_bytes_, (size_t) n, (size_t) bounce);
+-    const bool eligible = requested && rotate_total != 0 && rotate_total <= std::numeric_limits<size_t>::max() &&
++    // Only the synchronous path can recycle a staging lease at commit.
++    // 12 mixed sizes * 192 slots would lock 2.29 GiB on this Qwen pack.
++    const char* compact = std::getenv("LOCALAI_BOUNDED_ROTATE");
++    const bool bounded = requested && bounce == 0 && n == 192 && compact && *compact == '1';
++    const size_t extra = bounded ? 16u : 0u;
++    const size_t count = (size_t)n + extra;
++    const size_t last = bounded ? (size_t)n : (size_t)bounce;
++    const uint64_t rotate_total = detail::ExchangeStorage::exchange_bytes_needed(layer_blob_bytes_, count, last);
++    const bool compatible = !compact || *compact != '1' || bounded;
++    const bool eligible = requested && compatible && rotate_total != 0 && rotate_total <= std::numeric_limits<size_t>::max() &&
+                           complement_pinned_ && !complement_partial_ &&
+                           complement_host_ && complement_device_ && complement_bytes_ > 0;
+     const size_t total = eligible ? (size_t) rotate_total : (size_t) n * (size_t) blob;
+@@ -4907,11 +4915,12 @@
+                     sizes[i] = layer < layer_blob_bytes_.size() ? layer_blob_bytes_[layer] : 0;
+                 }
+                 if (exchange_storage_.initialize_sized(complement_offsets_, sizes, (uint8_t*)complement_host_, complement_device_,
+-                        complement_bytes_, xstage_, (const uint8_t*)device, (uint64_t)total, (size_t)n, (size_t)bounce, reason)) {
++                        complement_bytes_, xstage_, (const uint8_t*)device, (uint64_t)total, count, last, reason, extra)) {
++                    if (bounded) std::fprintf(stderr, "LocalAI: bounded rotation: %zu per size, %zu shared overflow buffers\n", extra, last);
+                     std::fprintf(stderr, "FileExpertSource: exchange buffer rotation enabled: %lld buffers in %zu block sizes "
+-                                         "(largest %llu bytes, %.2f GiB page-locked); no host commit memcpy\n",
++                                         "(largest %llu bytes, %.2f GiB page-locked); %s\n",
+                                  (long long)n, exchange_storage_.block_sizes(), (unsigned long long)blob,
+-                                 (double)total / 1073741824.0);
++                                 (double)total / 1073741824.0, bounded ? "memcpy on overflow only" : "no host commit memcpy");
+                 }
+             } catch (const std::bad_alloc&) { reason = "buffer metadata allocation failed"; }
+         } else if (eligible) {
+@@ -4927,7 +4936,7 @@
+ uint8_t* FileExpertSource::exchange_buffer(int64_t q, int64_t layer) const {
+     if (xstage_ == nullptr || q < 0 || q >= xstage_cap_) return nullptr;
+     if (exchange_storage_.active())
+-        return layer >= 0 && layer < n_layers_ ? exchange_storage_.spare((size_t)q, (size_t)layer_blob_bytes_[(size_t)layer]).host
++        return layer >= 0 && layer < n_layers_ ? exchange_storage_.acquire((size_t)q, (size_t)layer_blob_bytes_[(size_t)layer]).host
+                                              : exchange_storage_.spare((size_t)q).host;
+     return xstage_ + (size_t) q * (size_t) xstage_blob_;
+ }
+@@ -4980,7 +4989,7 @@
+     for (const Exchange& x : staged_) {
+         const uint8_t* src = override_[x.out];
+         if (exchange_storage_.active()) {
+-            if (!exchange_storage_.commit(x.in, x.out, (size_t)x.q, src, (size_t)x.bytes)) {
++            if (!exchange_storage_.finish(x.in, x.out, (size_t)x.q, src, (size_t)x.bytes)) {
+                 // Admitting the GPU swap after a failed RAM ownership update would lose an expert.
+                 std::fprintf(stderr, "FileExpertSource: invalid exchange rotation commit; refusing corrupt residency\n");
+                 std::abort();
+--- a/engine/include/strata/core/exchange_storage.hpp
++++ b/engine/include/strata/core/exchange_storage.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <algorithm>
++#include <cstring>
+ #include <atomic>
+ #include <cstddef>
+ #include <memory>
+@@ -76,7 +77,7 @@
+     bool initialize_sized(const std::vector<uint64_t>& offsets, const std::vector<uint64_t>& sizes,
+                           uint8_t* resident_host, const uint8_t* resident_device, uint64_t resident_bytes,
+                           uint8_t* exchange_host, const uint8_t* exchange_device, uint64_t exchange_bytes,
+-                          size_t count, size_t bounce, std::string& error) {
++                          size_t count, size_t bounce, std::string& error, size_t bounded = 0) {
+         error.clear();
+         if (active()) { error = "exchange storage already initialized"; return false; }
+         if (!resident_host || !resident_device || !exchange_host || !exchange_device || !count || bounce > count ||
+@@ -120,6 +121,14 @@
+                 buffer_bytes.push_back(classes[c]);
+                 at += classes[c];
+             }
++        if (bounded) {
++            if (bounded != count - bounce || !bounce) {
++                error = "invalid bounded exchange geometry"; return false;
++            }
++            leases_.assign(bounce, {});
++            busy_.assign(classes.size() * bounded, false);
++            depth_ = bounded;
++        }
+         experts_ = std::move(experts);
+         expert_count_ = offsets.size();
+         expert_bytes_.assign(sizes.begin(), sizes.end());
+@@ -146,6 +155,51 @@
+         if (c == kAbsent || q >= count_) return {};
+         const size_t id = spares_[c * count_ + q];
+         return id != kAbsent ? buffers_[id] : View{};
++    }
++
++    // Only the serialized cache manager calls acquire / finish. Logical
++    // slot q is unique within a round. Re-reading q must resolve to the
++    // same physical buffer until both the CPU and CUDA have finished.
++    View acquire(size_t q, size_t bytes) const {
++        if (!depth_) return spare(q, bytes);
++        const size_t c = class_of(bytes);
++        if (c == kAbsent || q >= leases_.size()) return {};
++        auto& lease = leases_[q];
++        if (lease.c == kAbsent) {
++            lease.c = c;
++            lease.slot = depth_ + q; // fixed overflow address, never rotated
++            for (size_t i = 0; i < depth_; ++i) {
++                if (busy_[c * depth_ + i]) continue;
++                busy_[c * depth_ + i] = true;
++                lease.slot = i;
++                break;
++            }
++        }
++        if (lease.c != c) return {};
++        return lease.slot < depth_ ? spare(lease.slot, bytes) : spare(lease.slot);
++    }
++
++    bool finish(size_t in, size_t out, size_t q, const uint8_t* staged, size_t bytes) {
++        if (!depth_) return commit(in, out, q, staged, bytes);
++        if (q >= leases_.size() || in >= expert_count_ || out >= expert_count_ || !staged) return false;
++        auto& lease = leases_[q];
++        if (lease.c == kAbsent || lease.c != class_of(bytes)) return false;
++        if (lease.slot < depth_) {
++            if (!commit(in, out, lease.slot, staged, bytes)) return false;
++            busy_[lease.c * depth_ + lease.slot] = false;
++        } else {
++            // Overflow: the old resident allocation can now take its
++            // replacement's bytes, just as on the original memcpy path.
++            const size_t id = experts_[in].load(std::memory_order_acquire);
++            if (id == kAbsent || experts_[out].load(std::memory_order_acquire) != kAbsent ||
++                buffer_bytes_[id] != bytes || expert_bytes_[out] != bytes ||
++                spare(lease.slot).host != staged) return false;
++            std::memcpy(buffers_[id].host, staged, bytes);
++            experts_[out].store(id, std::memory_order_release);
++            experts_[in].store(kAbsent, std::memory_order_release);
++        }
++        lease = {};
++        return true;
+     }
+ 
+     // Only after every CPU reader and H2D copy of `in` has completed, and `out`
+@@ -174,6 +228,7 @@
+     size_t block_sizes() const { return classes_.size(); }
+     void clear() {
+         experts_.reset(); expert_count_ = 0; expert_bytes_.clear(); buffers_.clear(); buffer_bytes_.clear(); spares_.clear();
++        depth_ = 0; leases_.clear(); busy_.clear();
+         classes_.clear();
+         count_ = 0; blob_bytes_ = 0; exchanges_ = avoided_bytes_ = 0;
+     }
+@@ -192,6 +247,10 @@
+         const auto it = std::lower_bound(classes_.begin(), classes_.end(), bytes);
+         return it != classes_.end() && *it == bytes ? (size_t) (it - classes_.begin()) : kAbsent;
+     }
++    struct Lease { size_t c = kAbsent; size_t slot = kAbsent; };
++    size_t depth_ = 0;
++    mutable std::vector<Lease> leases_;
++    mutable std::vector<unsigned char> busy_;
+     std::unique_ptr<std::atomic<size_t>[]> experts_;
+     size_t expert_count_ = 0;
+     std::vector<uint64_t> expert_bytes_; // each expert's block size, immutable
+--- a/engine/src/platform/direct_file.cpp
++++ b/engine/src/platform/direct_file.cpp
+@@ -239,12 +239,18 @@
+ uint64_t DirectFile::size() const { return impl_->size; }
+ uint32_t DirectFile::sector_alignment() const { return impl_->sector_align; }
+ 
+-bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err) {
++bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local) {
+     if (!is_open()) { err = "DirectFile: not open"; return false; }
+     const uint32_t align = impl_->sector_align;
+     if (offset % align || length % align || ((uintptr_t) buffer) % align || length == 0) {
+         err = "DirectFile: unaligned request";
+         return false;
++    }
++    if (local) {
++        // Still OVERLAPPED. Avoid a second scheduler handoff for a small
++        // batch when already on PleReader's dedicated completion thread.
++        impl_->issue(Pending{offset, buffer, length, tag});
++        return true;
+     }
+     {
+         std::lock_guard<std::mutex> lk(impl_->mu);
+@@ -372,7 +378,8 @@
+ uint64_t DirectFile::size() const { return impl_->size; }
+ uint32_t DirectFile::sector_alignment() const { return impl_->sector_align; }
+ 
+-bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err) {
++bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local) {
++    (void)local;  // POSIX workers perform blocking reads.
+     const uint32_t align = impl_->sector_align;
+     if (offset % align || length % align || ((uintptr_t) buffer) % align || length == 0) {
+         err = "DirectFile: unaligned request";
+--- a/engine/include/strata/platform/direct_file.hpp
++++ b/engine/include/strata/platform/direct_file.hpp
+@@ -48,7 +48,7 @@
+ 
+     /// Queue one read. Returns false (and sets `err`) if the request could not be queued; a queued request
+     /// always produces exactly one completion.
+-    bool submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err);
++    bool submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local = false);
+ 
+     /// Wait for up to `max` completions; returns how many were written to `out`. `timeout_ms` < 0 waits
+     /// forever; 0 polls. A `wake()` shows up as one completion with tag `WAKE_TAG`.
+--- a/engine/src/core/verify.cpp
++++ b/engine/src/core/verify.cpp
+@@ -585,7 +585,15 @@
+     }
+     return per_dev[dev] == 2;
+ #else
+-    return false;
++    // Native Q4-lite, batch-of-one multi-token verifier. The add and
++    // weighted reduction share a launch. The other existing gates still
++    // exclude profiling, remote, gated and non-vectorizable cases.
++    static const bool sm86 = [] {
++        const auto* v = std::getenv("LOCALAI_MOE_86");
++        return v && *v == '1' && strata::core::kCompiledGeometry.n_expert_used == 8
++                && strata::core::kCompiledGeometry.n_embd == 2048;
++    }();
++    return sm86;
+ #endif
+ }
+ 
+--- a/engine/src/kernels/cuda/native_moe.cu
++++ b/engine/src/kernels/cuda/native_moe.cu
+@@ -167,6 +167,19 @@
+     const float4* STRATA_PDL_RESTRICT shared4 = shared4_;
+     float4* STRATA_PDL_RESTRICT output4 = output4_;
+     const int64_t tk = blockIdx.y;
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ == 860
++    // A warp can read all 8 expert destinations of up to 4 tokens at
++    // once. Repeat for longer windows. The mask is identical per warp,
++    // with no shared-memory atomics or block barriers. Keep the original
++    // add, per-rank FMA order and shared expert epilogue below.
++    unsigned bits = 0;
++    const int nh = *count;
++    for (int h = int(threadIdx.x) & 31; h < nh; h += 32) {
++        const unsigned r = unsigned(dst[h]) - unsigned(tk) * KU;
++        if (r < KU) bits |= 1u << r;
++    }
++    const unsigned mask = __reduce_or_sync(0xffffffffu, bits);
++#else
+     __shared__ int hit_mask;
+     if (threadIdx.x == 0) hit_mask = 0;
+     __syncthreads();
+@@ -177,6 +190,7 @@
+     }
+     __syncthreads();
+     const int mask = hit_mask;
++#endif
+     parts4 += tk * KU * n4;
+     hits4 += tk * KU * n4;
+     weights += tk * KU;
+@@ -266,7 +280,9 @@
+     if (!stream || !native_moe_combine_hits_supported(parts, shared, output, n_embd, k, n_tok) || ((uintptr_t) hits & 15u) != 0)
+         throw std::invalid_argument("native MoE combine (hits added) requires k = 10, aligned spans, 1..8 tokens (16 in a wide build)");
+     const int64_t n4 = n_embd >> 2;
+-    launch_pdl(combine_k10_vec4_hits, dim3(unsigned((n4 + 127) / 128), (unsigned) n_tok), dim3(128), 0,
++    // Spread a 2048-column decode over 16 SMs per token rather than four.
++    constexpr int lanes = KU == 8 ? 32 : 128;
++    launch_pdl(combine_k10_vec4_hits, dim3(unsigned((n4 + lanes - 1) / lanes), (unsigned) n_tok), dim3(lanes), 0,
+                static_cast<cudaStream_t>(stream), reinterpret_cast<const float4*>(parts),
+                reinterpret_cast<const float4*>(hits), dst, count, weights, reinterpret_cast<const float4*>(shared),
+                reinterpret_cast<float4*>(output), n4);
+--- a/engine/src/kernels/cuda/verify_kernels.cu
++++ b/engine/src/kernels/cuda/verify_kernels.cu
+@@ -3661,7 +3661,14 @@
+ }  // namespace
+ void wait_copy_i32_from_mapped(const uint32_t* flag, uint32_t value, int32_t* dst, const int32_t* src, int64_t n,
+                                void* stream) {
+-    wait_copy_i32_kernel<<<1, 128, 0, (cudaStream_t) stream>>>(flag, value, dst, src, (int) n);
++    // Keep the system fence and publish once per CTA. Expose all
++    // independent PCIe loads in this Q4 plan in a single wave of warps.
++    static const bool wide = [] {
++        const char* p = std::getenv("LOCALAI_PLAN_86");
++        return p && *p == '1';
++    }();
++    const int block = wide && n > 128 && n <= 1024 ? int((n + 31) & ~31LL) : 128;
++    wait_copy_i32_kernel<<<1, block, 0, (cudaStream_t) stream>>>(flag, value, dst, src, (int) n);
+     check("wait_copy_i32_from_mapped");
+ }
+ 

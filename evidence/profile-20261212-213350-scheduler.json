@@ -1,0 +1,155 @@
+{
+  "trace": "profile-20261212-213350",
+  "slow_windows": [
+    {
+      "request": 3,
+      "window": 59,
+      "stage_us": 3055.2000000000003,
+      "collect_us": 3052.0,
+      "reads": 40,
+      "reads_ge_1ms": 24,
+      "waits": [
+        {
+          "switch_out_offset_us": 266.9,
+          "blocked_us": 2882.6,
+          "runnable_us": 154.4,
+          "off_cpu_us": 3037.0
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "window": 436,
+      "stage_us": 4927.3,
+      "collect_us": 4922.6,
+      "reads": 40,
+      "reads_ge_1ms": 0,
+      "waits": [
+        {
+          "switch_out_offset_us": 457.9,
+          "blocked_us": 193.2,
+          "runnable_us": 4709.3,
+          "off_cpu_us": 4902.5
+        }
+      ]
+    }
+  ],
+  "frequency": 10000000,
+  "trace_switch_span_s": 15.4185,
+  "total_switches": 357277,
+  "total_ready": 188583,
+  "events_lost": 0,
+  "dxgkrnl": 1650667,
+  "dxgkrnl_with_process_header": 520875,
+  "threads": [
+    {
+      "xperf_cpu_us": 14565615,
+      "cpus": {
+        "0": 4027
+      }
+    },
+    {
+      "xperf_cpu_us": 14555192,
+      "cpus": {
+        "6": 671
+      }
+    },
+    {
+      "xperf_cpu_us": 14546798,
+      "cpus": {
+        "14": 194
+      }
+    },
+    {
+      "xperf_cpu_us": 14542520,
+      "cpus": {
+        "2": 438
+      }
+    },
+    {
+      "xperf_cpu_us": 14526576,
+      "cpus": {
+        "12": 920
+      }
+    },
+    {
+      "xperf_cpu_us": 14525274,
+      "cpus": {
+        "4": 1388
+      }
+    },
+    {
+      "xperf_cpu_us": 14480523,
+      "cpus": {
+        "8": 757
+      }
+    },
+    {
+      "xperf_cpu_us": 14287431,
+      "cpus": {
+        "10": 1765
+      }
+    }
+  ],
+  "ready_to_run_us": {
+    "n": 489,
+    "mean": 42.082,
+    "min": 0.6,
+    "p50": 5.3,
+    "p95": 93.12,
+    "p99": 401.048,
+    "max": 4709.3
+  },
+  "preempted_ready_us": {
+    "n": 9648,
+    "mean": 64.249,
+    "min": 2.7,
+    "p50": 31.5,
+    "p95": 213.865,
+    "p99": 563.782,
+    "max": 9953.6
+  },
+  "switch_out_to_ready_us": {
+    "n": 489,
+    "mean": 6829.87,
+    "min": 0.2,
+    "p50": 51.6,
+    "p95": 14528.28,
+    "p99": 336759.116,
+    "max": 336778.4
+  },
+  "unmatched_switches": 15,
+  "windows": 1196,
+  "window_us": {
+    "n": 1196,
+    "mean": 11530.91,
+    "min": 7798.4,
+    "p50": 11347.6,
+    "p95": 14292.425,
+    "p99": 17560.525,
+    "max": 35431.4
+  },
+  "measured_s": 13.791,
+  "ready_union_us_per_window": {
+    "n": 1196,
+    "mean": 407.182,
+    "min": 0.0,
+    "p50": 225.1,
+    "p95": 989.325,
+    "p99": 3710.05,
+    "max": 18270.3
+  },
+  "ready_union_percent": 3.5312,
+  "preparation_us": {
+    "n": 1196,
+    "mean": 21.108,
+    "min": 1.9,
+    "p50": 3.8,
+    "p95": 61.725,
+    "p99": 308.31,
+    "max": 4927.3
+  },
+  "windows_stage_ge_1ms": 2,
+  "windows_ready_ge_1ms": 57,
+  "both_ge_1ms": 2
+}

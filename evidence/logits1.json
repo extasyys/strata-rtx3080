@@ -1,0 +1,24 @@
+{
+  "windows": [
+    35,
+    35
+  ],
+  "identical": true,
+  "verify_rows": [
+    84,
+    84
+  ],
+  "window_hash": [
+    "CE914EDA6A37C8FCEEA3E16D35E5EDB211C6E65B063F226B141AB29F61DD6AE5",
+    "CE914EDA6A37C8FCEEA3E16D35E5EDB211C6E65B063F226B141AB29F61DD6AE5"
+  ],
+  "route_bytes": [
+    241920,
+    241920
+  ],
+  "route_sha256": [
+    "72F546009B8B154D7EF24EE2AC3631D055BEA82EA96D866C7D2397F818E114BF",
+    "72F546009B8B154D7EF24EE2AC3631D055BEA82EA96D866C7D2397F818E114BF"
+  ],
+  "raw_logits": "Unavailable in native IQ prefill. See probabilities.py for top logprobs."
+}

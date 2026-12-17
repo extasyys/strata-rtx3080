@@ -1,0 +1,9 @@
+* text=auto
+# Empty context lines in unified diffs consist of a required leading space.
+*.patch text eol=lf whitespace=-blank-at-eol
+*.cmd text eol=crlf
+*.py text eol=lf
+*.cu text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.md text eol=lf

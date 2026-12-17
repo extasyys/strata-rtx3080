@@ -1,0 +1,8 @@
+good LocalAI PLE split active, 5312620 checksums, small batch <=16
+LocalAI PLE primary=72 secondary=216 retries=0
+PASS 288 IOCP completions with short EOF and concurrent reads
+crc LocalAI PLE split active, 5312620 checksums, small batch <=16
+LocalAI PLE secondary failed data or I/O check, using primary
+LocalAI PLE primary=288 secondary=0 retries=27
+PASS 288 IOCP completions with short EOF and concurrent reads
+missing PASS 288 IOCP completions with short EOF and concurrent reads

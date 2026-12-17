@@ -1,0 +1,64 @@
+{
+  "source": "profile-20261212-213350.etl",
+  "fields": [
+    "mean",
+    "p50",
+    "p95",
+    "p99",
+    "max"
+  ],
+  "reads": 42267,
+  "bytes": 178577408,
+  "io_us": [
+    240.579,
+    174.0,
+    557.0,
+    735.0,
+    3642.0
+  ],
+  "service_us": [
+    20.441,
+    3.0,
+    144.0,
+    232.34,
+    2413.0
+  ],
+  "outstanding_at_issue": [
+    9.178,
+    7.0,
+    16.0,
+    77.0,
+    188.0
+  ],
+  "model_hard_faults": 0,
+  "process_hard_faults": 39,
+  "thread_ids": 619,
+  "per_thread_total_cpu_us": [
+    190127.459,
+    1147.0,
+    2345.4,
+    14445766.44,
+    14565615.0
+  ],
+  "global_dxgkrnl": {
+    "AttemptPreemption/win:Info": 1243,
+    "DmaPacket/win:Start": 1243,
+    "DmaPacket/win:Stop": 1243,
+    "DmaPacket/win:Info": 56341,
+    "QueuePacket/win:Start": 41287,
+    "QueuePacket/win:Info": 3943,
+    "QueuePacket/win:Stop": 41287,
+    "UnwaitQueuePacket/win:Info": 3913,
+    "VidMmMakeResident/win:Info": 15662,
+    "VidMmEvict/win:Info": 15625,
+    "PagingQueuePacket/win:Start": 30740,
+    "PagingQueuePacket/win:Info": 30740,
+    "PagingQueuePacket/win:Stop": 30740,
+    "VidMmProcessBudgetChange/win:Info": 356089,
+    "VidMmProcessUsageChange/win:Info": 30215,
+    "VidMmProcessCommitmentChange/win:Info": 29240,
+    "VidMmMakeResident/win:DC_Start": 1392,
+    "HwQueue/win:DC_Start": 93,
+    "VidMmPagingQueue/win:Start": 4
+  }
+}

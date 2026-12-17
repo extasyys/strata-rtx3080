@@ -1,0 +1,528 @@
+{
+  "settings": {
+    "reference": {},
+    "cap96": {
+      "cap": 96
+    },
+    "cap48": {
+      "cap": 48
+    },
+    "gain3": {
+      "min_gain": 3.0
+    },
+    "interval4": {
+      "interval": 4
+    },
+    "decay70": {
+      "decay": 0.7
+    },
+    "frequency": {
+      "decay": 1.0
+    },
+    "across_layers": {
+      "layered": false
+    }
+  },
+  "traces": {
+    "normalp_00_release-split-routes": {
+      "raw_groups": 661,
+      "logged_scored_windows": 620,
+      "selected": 617,
+      "tasks": [
+        {
+          "case": "json",
+          "count": 51,
+          "first_possible_start": 20,
+          "last_possible_start": 20,
+          "unambiguous": 51
+        },
+        {
+          "case": "gen-code",
+          "count": 191,
+          "first_possible_start": 77,
+          "last_possible_start": 77,
+          "unambiguous": 191
+        },
+        {
+          "case": "gen-reason",
+          "count": 140,
+          "first_possible_start": 268,
+          "last_possible_start": 269,
+          "unambiguous": 139
+        },
+        {
+          "case": "gen-lt",
+          "count": 216,
+          "first_possible_start": 415,
+          "last_possible_start": 416,
+          "unambiguous": 215
+        },
+        {
+          "case": "tool",
+          "count": 12,
+          "first_possible_start": 633,
+          "last_possible_start": 633,
+          "unambiguous": 12
+        },
+        {
+          "case": "step2",
+          "count": 10,
+          "first_possible_start": 650,
+          "last_possible_start": 651,
+          "unambiguous": 9
+        }
+      ],
+      "slots": 3773,
+      "raw_hash": "9c0e69f47508f76e91458853f2bcda84fb681b31b9c705a04f4d413cb252a59d",
+      "policies": {
+        "reference": {
+          "routes": 509440,
+          "hits": 445253,
+          "hit_pct": 87.4005,
+          "promotions": 12996,
+          "rounds": 306,
+          "cap_rounds": 7,
+          "promotion_p95": 161.5
+        },
+        "cap96": {
+          "routes": 509440,
+          "hits": 440849,
+          "hit_pct": 86.536,
+          "promotions": 12171,
+          "rounds": 306,
+          "cap_rounds": 51,
+          "promotion_p95": 96.0
+        },
+        "cap48": {
+          "routes": 509440,
+          "hits": 428207,
+          "hit_pct": 84.0545,
+          "promotions": 10021,
+          "rounds": 306,
+          "cap_rounds": 131,
+          "promotion_p95": 48.0
+        },
+        "gain3": {
+          "routes": 509440,
+          "hits": 432227,
+          "hit_pct": 84.8436,
+          "promotions": 8878,
+          "rounds": 306,
+          "cap_rounds": 4,
+          "promotion_p95": 103.0
+        },
+        "interval4": {
+          "routes": 509440,
+          "hits": 433112,
+          "hit_pct": 85.0173,
+          "promotions": 11036,
+          "rounds": 151,
+          "cap_rounds": 21,
+          "promotion_p95": 192.0
+        },
+        "decay70": {
+          "routes": 509440,
+          "hits": 442208,
+          "hit_pct": 86.8028,
+          "promotions": 11603,
+          "rounds": 306,
+          "cap_rounds": 8,
+          "promotion_p95": 159.75
+        },
+        "frequency": {
+          "routes": 509440,
+          "hits": 411833,
+          "hit_pct": 80.8403,
+          "promotions": 6012,
+          "rounds": 306,
+          "cap_rounds": 12,
+          "promotion_p95": 88.5
+        },
+        "across_layers": {
+          "routes": 509440,
+          "hits": 449123,
+          "hit_pct": 88.1601,
+          "promotions": 12889,
+          "rounds": 306,
+          "cap_rounds": 10,
+          "promotion_p95": 175.25
+        }
+      }
+    },
+    "normalp_00_vendor-routes": {
+      "raw_groups": 648,
+      "logged_scored_windows": 607,
+      "selected": 604,
+      "tasks": [
+        {
+          "case": "json",
+          "count": 36,
+          "first_possible_start": 20,
+          "last_possible_start": 20,
+          "unambiguous": 36
+        },
+        {
+          "case": "gen-code",
+          "count": 195,
+          "first_possible_start": 62,
+          "last_possible_start": 62,
+          "unambiguous": 195
+        },
+        {
+          "case": "gen-reason",
+          "count": 153,
+          "first_possible_start": 257,
+          "last_possible_start": 258,
+          "unambiguous": 152
+        },
+        {
+          "case": "gen-lt",
+          "count": 200,
+          "first_possible_start": 417,
+          "last_possible_start": 418,
+          "unambiguous": 199
+        },
+        {
+          "case": "tool",
+          "count": 13,
+          "first_possible_start": 619,
+          "last_possible_start": 619,
+          "unambiguous": 13
+        },
+        {
+          "case": "step2",
+          "count": 10,
+          "first_possible_start": 637,
+          "last_possible_start": 638,
+          "unambiguous": 9
+        }
+      ],
+      "slots": 3773,
+      "raw_hash": "c1f0d6f00d92dd11f479fc20d1db00a33df422e454c1929384f4708b5aba55ab",
+      "policies": {
+        "reference": {
+          "routes": 495360,
+          "hits": 435267,
+          "hit_pct": 87.8688,
+          "promotions": 12397,
+          "rounds": 300,
+          "cap_rounds": 9,
+          "promotion_p95": 158.15
+        },
+        "cap96": {
+          "routes": 495360,
+          "hits": 431227,
+          "hit_pct": 87.0533,
+          "promotions": 11542,
+          "rounds": 300,
+          "cap_rounds": 49,
+          "promotion_p95": 96.0
+        },
+        "cap48": {
+          "routes": 495360,
+          "hits": 419027,
+          "hit_pct": 84.5904,
+          "promotions": 9442,
+          "rounds": 300,
+          "cap_rounds": 122,
+          "promotion_p95": 48.0
+        },
+        "gain3": {
+          "routes": 495360,
+          "hits": 425099,
+          "hit_pct": 85.8162,
+          "promotions": 8100,
+          "rounds": 300,
+          "cap_rounds": 3,
+          "promotion_p95": 94.05
+        },
+        "interval4": {
+          "routes": 495360,
+          "hits": 424917,
+          "hit_pct": 85.7794,
+          "promotions": 10198,
+          "rounds": 149,
+          "cap_rounds": 19,
+          "promotion_p95": 192.0
+        },
+        "decay70": {
+          "routes": 495360,
+          "hits": 432599,
+          "hit_pct": 87.3302,
+          "promotions": 10925,
+          "rounds": 300,
+          "cap_rounds": 8,
+          "promotion_p95": 152.4
+        },
+        "frequency": {
+          "routes": 495360,
+          "hits": 409406,
+          "hit_pct": 82.6482,
+          "promotions": 5765,
+          "rounds": 300,
+          "cap_rounds": 10,
+          "promotion_p95": 85.5
+        },
+        "across_layers": {
+          "routes": 495360,
+          "hits": 439992,
+          "hit_pct": 88.8227,
+          "promotions": 12071,
+          "rounds": 300,
+          "cap_rounds": 12,
+          "promotion_p95": 167.25
+        }
+      }
+    },
+    "normalp_00_vendor-routes-predict": {
+      "raw_groups": 613,
+      "logged_scored_windows": 572,
+      "selected": 564,
+      "tasks": [
+        {
+          "case": "json",
+          "count": 31,
+          "first_possible_start": 16,
+          "last_possible_start": 20,
+          "unambiguous": 27
+        },
+        {
+          "case": "gen-code",
+          "count": 199,
+          "first_possible_start": 57,
+          "last_possible_start": 57,
+          "unambiguous": 199
+        },
+        {
+          "case": "gen-reason",
+          "count": 139,
+          "first_possible_start": 256,
+          "last_possible_start": 257,
+          "unambiguous": 138
+        },
+        {
+          "case": "gen-lt",
+          "count": 183,
+          "first_possible_start": 401,
+          "last_possible_start": 403,
+          "unambiguous": 181
+        },
+        {
+          "case": "tool",
+          "count": 11,
+          "first_possible_start": 587,
+          "last_possible_start": 587,
+          "unambiguous": 11
+        },
+        {
+          "case": "step2",
+          "count": 9,
+          "first_possible_start": 603,
+          "last_possible_start": 604,
+          "unambiguous": 8
+        }
+      ],
+      "slots": 3773,
+      "raw_hash": "582fe000f398fb4380d004790bdde4b3e213d8416458614f94892e45f0dcbc0b",
+      "policies": {
+        "reference": {
+          "routes": 474880,
+          "hits": 415484,
+          "hit_pct": 87.4924,
+          "promotions": 12323,
+          "rounds": 279,
+          "cap_rounds": 5,
+          "promotion_p95": 140.5
+        },
+        "cap96": {
+          "routes": 474880,
+          "hits": 412042,
+          "hit_pct": 86.7676,
+          "promotions": 11656,
+          "rounds": 279,
+          "cap_rounds": 42,
+          "promotion_p95": 96.0
+        },
+        "cap48": {
+          "routes": 474880,
+          "hits": 399795,
+          "hit_pct": 84.1886,
+          "promotions": 9709,
+          "rounds": 279,
+          "cap_rounds": 132,
+          "promotion_p95": 48.0
+        },
+        "gain3": {
+          "routes": 474880,
+          "hits": 403654,
+          "hit_pct": 85.0013,
+          "promotions": 8406,
+          "rounds": 279,
+          "cap_rounds": 1,
+          "promotion_p95": 94.3
+        },
+        "interval4": {
+          "routes": 474880,
+          "hits": 404008,
+          "hit_pct": 85.0758,
+          "promotions": 10171,
+          "rounds": 137,
+          "cap_rounds": 16,
+          "promotion_p95": 192.0
+        },
+        "decay70": {
+          "routes": 474880,
+          "hits": 413307,
+          "hit_pct": 87.034,
+          "promotions": 10864,
+          "rounds": 279,
+          "cap_rounds": 6,
+          "promotion_p95": 148.0
+        },
+        "frequency": {
+          "routes": 474880,
+          "hits": 387441,
+          "hit_pct": 81.5871,
+          "promotions": 5729,
+          "rounds": 279,
+          "cap_rounds": 9,
+          "promotion_p95": 73.5
+        },
+        "across_layers": {
+          "routes": 474880,
+          "hits": 419560,
+          "hit_pct": 88.3507,
+          "promotions": 12180,
+          "rounds": 279,
+          "cap_rounds": 5,
+          "promotion_p95": 144.5
+        }
+      }
+    },
+    "exactp_00_vendor-routes-exact": {
+      "raw_groups": 543,
+      "logged_scored_windows": 508,
+      "selected": 498,
+      "tasks": [
+        {
+          "case": "json",
+          "count": 53,
+          "first_possible_start": 16,
+          "last_possible_start": 20,
+          "unambiguous": 49
+        },
+        {
+          "case": "code",
+          "count": 90,
+          "first_possible_start": 73,
+          "last_possible_start": 74,
+          "unambiguous": 89
+        },
+        {
+          "case": "reason",
+          "count": 150,
+          "first_possible_start": 164,
+          "last_possible_start": 165,
+          "unambiguous": 149
+        },
+        {
+          "case": "gen-code",
+          "count": 193,
+          "first_possible_start": 320,
+          "last_possible_start": 321,
+          "unambiguous": 192
+        },
+        {
+          "case": "tool",
+          "count": 12,
+          "first_possible_start": 513,
+          "last_possible_start": 515,
+          "unambiguous": 10
+        },
+        {
+          "case": "step2",
+          "count": 10,
+          "first_possible_start": 532,
+          "last_possible_start": 533,
+          "unambiguous": 9
+        }
+      ],
+      "slots": 3773,
+      "raw_hash": "033b1c9929c1491cc82b11b3001ec011e4069f5506b012c80a8316f659ac6d3e",
+      "policies": {
+        "reference": {
+          "routes": 419840,
+          "hits": 363795,
+          "hit_pct": 86.6509,
+          "promotions": 11727,
+          "rounds": 247,
+          "cap_rounds": 2,
+          "promotion_p95": 140.9
+        },
+        "cap96": {
+          "routes": 419840,
+          "hits": 360612,
+          "hit_pct": 85.8927,
+          "promotions": 11043,
+          "rounds": 247,
+          "cap_rounds": 51,
+          "promotion_p95": 96.0
+        },
+        "cap48": {
+          "routes": 419840,
+          "hits": 348967,
+          "hit_pct": 83.119,
+          "promotions": 8952,
+          "rounds": 247,
+          "cap_rounds": 142,
+          "promotion_p95": 48.0
+        },
+        "gain3": {
+          "routes": 419840,
+          "hits": 353023,
+          "hit_pct": 84.0851,
+          "promotions": 7795,
+          "rounds": 247,
+          "cap_rounds": 1,
+          "promotion_p95": 100.7
+        },
+        "interval4": {
+          "routes": 419840,
+          "hits": 354694,
+          "hit_pct": 84.4831,
+          "promotions": 9626,
+          "rounds": 123,
+          "cap_rounds": 17,
+          "promotion_p95": 192.0
+        },
+        "decay70": {
+          "routes": 419840,
+          "hits": 361063,
+          "hit_pct": 86.0001,
+          "promotions": 10517,
+          "rounds": 247,
+          "cap_rounds": 5,
+          "promotion_p95": 150.0
+        },
+        "frequency": {
+          "routes": 419840,
+          "hits": 345748,
+          "hit_pct": 82.3523,
+          "promotions": 5811,
+          "rounds": 247,
+          "cap_rounds": 6,
+          "promotion_p95": 106.9
+        },
+        "across_layers": {
+          "routes": 419840,
+          "hits": 367525,
+          "hit_pct": 87.5393,
+          "promotions": 11606,
+          "rounds": 247,
+          "cap_rounds": 3,
+          "promotion_p95": 147.5
+        }
+      }
+    }
+  }
+}

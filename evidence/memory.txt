@@ -1,0 +1,16 @@
+Isolated CUDA allocation, 6144 MiB across 192 chunks, NVIDIA GeForce RTX 3080
+Pass 1 complete
+Pass 2 complete
+Pass 3 complete
+Pass 4 complete
+Pass 5 complete
+Pass 6 complete
+Pass 7 complete
+Pass 8 complete
+Pass 9 complete
+Pass 10 complete
+Pass 11 complete
+Pass 12 complete
+Pass 13 complete
+Pass 14 complete
+PASS 86016 MiB compared, zero mismatches, 16.836 seconds

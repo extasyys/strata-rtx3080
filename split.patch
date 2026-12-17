@@ -1,0 +1,235 @@
+--- a/engine/include/strata/platform/direct_file.hpp
++++ b/engine/include/strata/platform/direct_file.hpp
+@@ -48,7 +48,7 @@
+ 
+     /// Queue one read. Returns false (and sets `err`) if the request could not be queued; a queued request
+     /// always produces exactly one completion.
+-    bool submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local = false);
++    bool submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local = false, bool use_replica = false);
+ 
+     /// Wait for up to `max` completions; returns how many were written to `out`. `timeout_ms` < 0 waits
+     /// forever; 0 polls. A `wake()` shows up as one completion with tag `WAKE_TAG`.
+--- a/engine/src/ngram/ple_reader.cpp
++++ b/engine/src/ngram/ple_reader.cpp
+@@ -86,6 +86,7 @@
+ };
+ 
+ struct Job {
++    bool use_replica = false;
+     uint64_t offset = 0;   // aligned file offset
+     uint32_t length = 0;   // PAGE or 2 * PAGE (a row that straddles a page boundary)
+     uint32_t ticket = 0;
+@@ -177,7 +178,7 @@
+             Job& j = inflight[s];
+             j.issued_us = now_us();
+             std::string kerr;             // a keep-alive read that cannot go out must not fail the reader
+-            if (!file.submit(j.offset, slot_buf(s), j.length, s, j.keepalive ? kerr : error, local)) {
++            if (!file.submit(j.offset, slot_buf(s), j.length, s, j.keepalive ? kerr : error, local, j.use_replica)) {
+                 if (j.keepalive) {                 // no more of them: the SSD may sleep as before
+                     keep_us = 0;
+                     j.keepalive = false;
+@@ -527,6 +528,7 @@
+             j.offset = first;
+             j.length = length;
+             j.ticket = id;
++            j.use_replica = n <= 16;
+             j.uses.reserve(end - k);
+             for (; k < end; ++k) j.uses.push_back(Use{misses[k].row, misses[k].in_page, misses[k].dst});
+             m.queue.push_back(std::move(j));
+--- a/engine/src/platform/direct_file.cpp
++++ b/engine/src/platform/direct_file.cpp
+@@ -16,6 +16,9 @@
+ #define WIN32_LEAN_AND_MEAN
+ #define NOMINMAX
+ #include <windows.h>
++#include <atomic>
++#include <cstdio>
++#include <nmmintrin.h>
+ #else
+ #include <fcntl.h>
+ #include <sys/stat.h>
+@@ -56,6 +59,7 @@
+     void* buffer;
+     uint32_t length;
+     uint64_t tag;
++    bool use_replica = false;
+ };
+ 
+ /// The number of issuing threads: STRATA_IO_THREADS, else 4 (Windows: overlapped submits) / 16 (Linux: each
+@@ -74,13 +78,80 @@
+ /// converts back to the request.
+ struct Req {
+     OVERLAPPED ov;
+-    uint64_t tag;
++    Pending original;
+ };
+ }  // namespace
+ 
+ struct DirectFile::Impl {
+     HANDLE file = INVALID_HANDLE_VALUE;
+     HANDLE port = nullptr;
++    HANDLE alt = INVALID_HANDLE_VALUE;
++    std::atomic<bool> enabled{false};
++    std::vector<uint32_t> crc;
++    uint64_t secondary = 0, primary = 0, retries = 0;
++
++    // Check exactly the pages returned by the optional replica, including EOF.
++    bool valid(const Pending& p, DWORD bytes) const {
++        if (p.offset >= size || bytes != std::min<uint64_t>(p.length, size - p.offset)) return false;
++        const auto* data = static_cast<const uint8_t*>(p.buffer);
++        for (DWORD i=0; i<bytes; i+=4096) {
++            uint32_t v = ~0u;
++            DWORD end = std::min(bytes, i+4096), j=i;
++            for (; j+8<=end; j+=8) v=(uint32_t)_mm_crc32_u64(v,*(const uint64_t*)(data+j));
++            for (; j<end; ++j) v=_mm_crc32_u8(v,data[j]);
++            if (v != crc[(p.offset + i) >> 12]) return false;
++        }
++        return true;
++    }
++
++    // Called with mu held. A failed replica read is never exposed to the caller.
++    void retry(Pending p) {
++        if (enabled.exchange(false))
++            std::fprintf(stderr,"LocalAI PLE secondary failed data or I/O check, using primary\n");
++        ++retries;
++        p.use_replica=false;
++        queue.push_front(p);
++        cv.notify_one();
++    }
++    void attach() {
++        const wchar_t* mirror = _wgetenv(L"LOCALAI_PLE_MIRROR");
++        const wchar_t* source = _wgetenv(L"LOCALAI_PLE_SOURCE");
++        const wchar_t* index = _wgetenv(L"LOCALAI_PLE_INDEX");
++        if (!mirror || !source || !index || !size || sector_align!=4096) return;
++        // Match the exact file identity even if the command line uses forward slashes.
++        HANDLE master = CreateFileW(source,GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr);
++        if (master==INVALID_HANDLE_VALUE) return;
++        BY_HANDLE_FILE_INFORMATION a{}, b{};
++        bool same = GetFileInformationByHandle(file,&a) && GetFileInformationByHandle(master,&b)
++            && a.dwVolumeSerialNumber==b.dwVolumeSerialNumber
++            && a.nFileIndexLow==b.nFileIndexLow && a.nFileIndexHigh==b.nFileIndexHigh;
++        CloseHandle(master);
++        if (!same) return;
++        HANDLE h = CreateFileW(mirror,GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,
++                    FILE_FLAG_NO_BUFFERING|FILE_FLAG_OVERLAPPED|FILE_FLAG_RANDOM_ACCESS,nullptr);
++        if (h==INVALID_HANDLE_VALUE) return;
++        LARGE_INTEGER length{};
++        FILE_STORAGE_INFO sector{};
++        FILETIME ft{};
++        bool ok = GetFileSizeEx(h,&length) && uint64_t(length.QuadPart)==size &&
++            GetFileTime(h,nullptr,nullptr,&ft) && CompareFileTime(&ft,&a.ftLastWriteTime)==0 &&
++            GetFileInformationByHandleEx(h,FileStorageInfo,&sector,sizeof(sector)) &&
++            round_up_sector_alignment(sector.LogicalBytesPerSector,sector.PhysicalBytesPerSectorForAtomicity)==4096;
++        FILE* f = ok ? _wfopen(index,L"rb") : nullptr;
++        if (f) {
++            crc.resize((size+4095)>>12);
++            ok = std::fread(crc.data(),4,crc.size(),f)==crc.size() && std::fgetc(f)==EOF && !std::ferror(f);
++            std::fclose(f);
++        } else ok=false;
++        if (ok && CreateIoCompletionPort(h,port,0,1)==port) {
++            alt=h;
++            enabled=true;
++            std::fprintf(stderr,"LocalAI PLE split active, %zu checksums, small batch <=16\n",crc.size());
++        } else {
++            CloseHandle(h);
++            crc.clear();
++        }
++    }
+     uint64_t size = 0;
+     uint32_t sector_align = 4096;
+     std::mutex mu;                      // everything below
+@@ -112,12 +183,15 @@
+         std::memset(&r->ov, 0, sizeof r->ov);
+         r->ov.Offset = (DWORD) (p.offset & 0xFFFFFFFFull);
+         r->ov.OffsetHigh = (DWORD) (p.offset >> 32);
+-        r->tag = p.tag;
+-        if (!ReadFile(file, p.buffer, p.length, nullptr, &r->ov)) {
++        r->original = p;
++        const bool use = p.use_replica && enabled.load(std::memory_order_relaxed);
++        r->original.use_replica = use;
++        if (!ReadFile(use ? alt : file, p.buffer, p.length, nullptr, &r->ov)) {
+             const DWORD e = GetLastError();
+             if (e != ERROR_IO_PENDING) {
+                 std::lock_guard<std::mutex> lk(mu);
+                 free_reqs.push_back(r);
++                if (use) { retry(p); return; }
+                 // at or past end of file: a zero-byte completion; anything else: a failed one
+                 immediate.push_back(Completion{p.tag, 0, e == ERROR_HANDLE_EOF});
+                 PostQueuedCompletionStatus(port, 0, 0, nullptr);   // wake a waiter to collect it
+@@ -218,6 +292,7 @@
+     }
+     // Completions of reads that finish synchronously are still queued to the port, so every issued read
+     // produces exactly one packet; `wait` is the only completion path.
++    impl_->attach();
+     const int n = io_threads(4);
+     for (int i = 0; i < n; ++i) impl_->pool.emplace_back([this] { strata::aux_cpus::pin_current_thread(); impl_->worker(); });
+     return true;
+@@ -225,6 +300,15 @@
+ 
+ void DirectFile::close() {
+     impl_->stop_pool();
++    if (impl_->alt != INVALID_HANDLE_VALUE) {
++        CloseHandle(impl_->alt);
++        std::fprintf(stderr,"LocalAI PLE primary=%llu secondary=%llu retries=%llu\n",
++            impl_->primary,impl_->secondary,impl_->retries);
++        impl_->enabled=false;
++        impl_->alt=INVALID_HANDLE_VALUE;
++        impl_->crc.clear();
++    }
++    impl_->primary=impl_->secondary=impl_->retries=0;
+     if (impl_->port != nullptr) CloseHandle(impl_->port);
+     if (impl_->file != INVALID_HANDLE_VALUE) CloseHandle(impl_->file);
+     impl_->port = nullptr;
+@@ -239,7 +323,7 @@
+ uint64_t DirectFile::size() const { return impl_->size; }
+ uint32_t DirectFile::sector_alignment() const { return impl_->sector_align; }
+ 
+-bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local) {
++bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local, bool use_replica) {
+     if (!is_open()) { err = "DirectFile: not open"; return false; }
+     const uint32_t align = impl_->sector_align;
+     if (offset % align || length % align || ((uintptr_t) buffer) % align || length == 0) {
+@@ -249,12 +333,12 @@
+     if (local) {
+         // Still OVERLAPPED. Avoid a second scheduler handoff for a small
+         // batch when already on PleReader's dedicated completion thread.
+-        impl_->issue(Pending{offset, buffer, length, tag});
++        impl_->issue(Pending{offset, buffer, length, tag, use_replica});
+         return true;
+     }
+     {
+         std::lock_guard<std::mutex> lk(impl_->mu);
+-        impl_->queue.push_back(Pending{offset, buffer, length, tag});
++        impl_->queue.push_back(Pending{offset, buffer, length, tag, use_replica});
+     }
+     impl_->cv.notify_one();
+     return true;
+@@ -288,10 +372,18 @@
+         Req* r = (Req*) entries[i].lpOverlapped;
+         const uint32_t status = (uint32_t) r->ov.Internal;   // an NTSTATUS
+         Completion c;
+-        c.tag = r->tag;
++        c.tag = r->original.tag;
+         c.bytes = entries[i].dwNumberOfBytesTransferred;
+         // STATUS_END_OF_FILE (0xC0000011) is a legal short read at the table's last page.
+         c.ok = status == 0 || status == 0xC0000011u;
++        if (r->original.use_replica) {
++            if (!c.ok || !impl_->valid(r->original, c.bytes)) {
++                impl_->retry(r->original);
++                impl_->free_reqs.push_back(r);
++                continue;
++            }
++            ++impl_->secondary;
++        } else ++impl_->primary;
+         out[n++] = c;
+         impl_->free_reqs.push_back(r);
+     }
+@@ -378,7 +470,7 @@
+ uint64_t DirectFile::size() const { return impl_->size; }
+ uint32_t DirectFile::sector_alignment() const { return impl_->sector_align; }
+ 
+-bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local) {
++bool DirectFile::submit(uint64_t offset, void* buffer, uint32_t length, uint64_t tag, std::string& err, bool local, bool use_replica) {
+     (void)local;  // POSIX workers perform blocking reads.
+     const uint32_t align = impl_->sector_align;
+     if (offset % align || length % align || ((uintptr_t) buffer) % align || length == 0) {

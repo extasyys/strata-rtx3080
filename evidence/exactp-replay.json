@@ -1,0 +1,16 @@
+{
+  "base": "exactp_00_vendor-routes-exact",
+  "sha256": {
+    "exactp_00_release-split-routes-exact": "8dc97dd36896db61c38e9cf97725d4d38e9f9f50f19da3b6304b61d7c0ffbb72",
+    "exactp_00_vendor-routes-exact": "8dc97dd36896db61c38e9cf97725d4d38e9f9f50f19da3b6304b61d7c0ffbb72"
+  },
+  "compare": {
+    "exactp_00_release-split-routes-exact": {
+      "n0": 62000,
+      "n1": 62000,
+      "equal_records": 62000,
+      "first_difference": 62000,
+      "exact": true
+    }
+  }
+}

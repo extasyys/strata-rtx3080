@@ -1,0 +1,38 @@
+{
+  "answer": {
+    "lengths": [
+      15,
+      15
+    ],
+    "matched_prefix": 15,
+    "identical_top_lists": 15,
+    "selected_max_abs": 0.0,
+    "aligned_top_values": 75,
+    "top_max_abs": 0.0,
+    "top_mean_abs": 0.0
+  },
+  "haiku": {
+    "lengths": [
+      128,
+      128
+    ],
+    "matched_prefix": 128,
+    "identical_top_lists": 128,
+    "selected_max_abs": 0.0,
+    "aligned_top_values": 640,
+    "top_max_abs": 0.0,
+    "top_mean_abs": 0.0
+  },
+  "code": {
+    "lengths": [
+      384,
+      384
+    ],
+    "matched_prefix": 384,
+    "identical_top_lists": 384,
+    "selected_max_abs": 0.0,
+    "aligned_top_values": 1920,
+    "top_max_abs": 0.0,
+    "top_mean_abs": 0.0
+  }
+}

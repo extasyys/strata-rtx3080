@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Strata · RTX 3080 benchmark comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#14282a;background:#f5f6f1;font:16px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,93%);margin:0 auto;padding:32px 0 42px}header,.tag,.switch,.roll,.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #acb7ae;padding-bottom:15px;font-weight:650;font-size:13px}
+.tag{color:#455c55;font-weight:500;gap:12px}.logo{background:#113934;color:#fff;letter-spacing:2px;padding:4px 11px;font-size:12px}
+h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;margin:19px 0 4px;line-height:1.2;font-weight:640}
+h2{font-size:21px;font-weight:650;margin:0}p{margin:6px 0 16px;color:#405751;max-width:90ch}a{color:#07605a;text-underline-offset:3px}
+.switch{display:grid;grid-template-columns:1.3fr 1fr 1.4fr;margin-top:24px} label{font-size:13px;font-weight:650}
+select{display:block;width:100%;margin-top:5px;font:15px "Segoe UI",sans-serif;color:#14282a;border-radius:4px;background:white;padding:10px 6px;border:1px solid #83928b}
+select:focus-visible,a:focus-visible{outline:3px solid #c06b21;outline-offset:3px}
+#note{font-size:14px;min-height:44px;margin:12px 0 14px}
+section.chart{border:1px solid #c9d1c9;background:#fff;padding:22px 26px;border-radius:9px}
+.roll{gap:4%;margin-bottom:20px;align-items:stretch}.roll div{flex:1;padding-right:2%;border-right:1px solid #e0e6df;min-width:0}.roll div:last-child{border:0}
+small{font-size:13px;color:#57706a}.roll strong{display:block;font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-.025em}
+.left{color:#345899}.right{color:#00734e}.caption{font-size:13px;color:#425650;margin:6px 0 9px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+footer{padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:14px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600}.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;min-width:640px;width:100%;margin:12px 0}td,th{padding:9px 10px;text-align:right;border-bottom:1px solid #d2dacf;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#e8ece8}
+@media(max-width:680px){main{padding-top:18px}.switch{grid-template-columns:1fr;gap:9px;margin-top:14px}section.chart{padding:15px 12px}.roll{gap:8px}.roll strong{font-size:20px}.tag{gap:8px}.roll small{font-size:11px}h2{font-size:17px}p{font-size:14px}.actions{gap:10px}}
+#endurance{margin:28px 0 16px;scroll-margin-top:15px}#endurance h2{margin:0 0 10px}
+#cycles{margin-top:8px;cursor:crosshair}
+#cursor{display:block;width:100%;margin:2px 0 12px;accent-color:#00734e}
+#reading{display:block;min-height:44px;margin:6px 0 0;line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums}
+#endurance p{max-width:none}#endurance [type=range]:focus-visible{outline:2px solid #aa6123}
+</style></head>
+<body><main>
+<header><span class="tag"><span class="logo">STRATA</span> Benchmark comparison</span><span class="tag">RTX 3080 10 GB · Ryzen 7 9800X3D</span></header>
+<h1>How steady is generation?</h1>
+<p>Compare every paired run with Qwen4 35B A3B, 128K context and INT8 KV. Each block used two fresh servers. The order varied between blocks.</p>
+<div class="switch">
+<label>Experiment<select id="experiment"></select></label>
+<label>Request<select id="task"></select></label>
+<label>Measure<select id="metric"></select></label></div>
+<p id="note"></p>
+<section class="chart">
+<div class="roll" aria-live="polite">
+<div><small>Original median</small><strong id="a" class="left"></strong></div>
+<div><small>Local median</small><strong id="b" class="right"></strong></div>
+<div><small>Paired mean change</small><strong id="delta"></strong></div>
+</div>
+<h2 id="heading"></h2>
+<p class="caption" id="caption"></p>
+<div id="plot"></div>
+<p id="spread" class="caption"></p>
+</section>
+<details open><summary>Measurements and memory per pair</summary>
+<div class="scroll"><table><thead><tr><th>Block</th><th>Original</th><th>Local</th><th>Change</th><th>Original slots</th><th>Local slots</th><th>Started first</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<p class="caption">Throughput includes reasoning unless final text is selected. Request time includes reading the prompt and delivering the stream. It excludes server startup. Stream gaps measure successive payload events, which may contain a burst of tokens. The paired change averages the percentage change in each block. Small samples and different answer lengths limit inference.</p>
+<section class="chart" id="endurance" hidden>
+<h2>100 requests on one local server</h2>
+<p id="timeNote"></p>
+<p class="caption"><b class="right">Solid green · Decode</b> &nbsp; <b class="left">Dashed blue · Including prompt</b> &nbsp; Both include reasoning.</p>
+<div id="cycles"></div>
+<label for="cursor">Select a five-request cycle</label>
+<input id="cursor" type="range" min="1" max="20" value="1" step="1">
+<output id="reading" for="cursor"></output>
+<p class="caption">Every cycle included a synthetic tool call, its result, coding, arithmetic and a Lithuanian explanation. The server used automatic sizing. Intervals between requests are excluded from both lines. <a href="managed100-summary.json">Session data</a></p>
+</section>
+<footer><span class="actions"><a href="../RESULTS.md">Report</a><a href="TABLES.md">All tables</a><a id="raw" href="dailyfixedp.csv">Process CSV</a><a href="../REPRODUCE.md">Reproduce</a></span><span>12–13 December 2026 · Single stream</span></footer>
+</main><script>
+"use strict";
+const data=/*RESULTS*/;
+const metrics={
+  decode:["Decode speed","tokens/s",1],effective:["Throughput including prompt","tokens/s",1],answer_rate:["Final text throughput","tokens/s",1],
+  wall_s:["Request time","seconds",-1],generated:["Generated tokens","tokens",0],first_ms:["Time to first payload","ms",-1],
+  p50:["Median stream gap","ms",-1],p95:["P95 stream gap","ms",-1],p99:["P99 stream gap","ms",-1],worst_gap:["Worst stream gap","ms",-1],
+  hit:["Expert cache hits","%",1],accepted_pct:["Accepted drafts","%",1],hard_faults:["Process hard faults","faults",-1],
+  peak_vram_mib:["Peak device VRAM","MiB",0],peak_ram_mib:["Peak working set","MiB",0],gpu:["Mean GPU utilization","%",0],
+  stage:["Preparation per window","ms",-1],sync:["Adaptive wait + join","ms",-1]};
+const $=id=>document.getElementById(id);
+const fmt=v=>v==null?"—":Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<1?3:2});
+const median=a=>{const b=[...a].sort((a,b)=>a-b);return (b[(b.length-1)>>1]+b[b.length>>1])/2};
+const change=d=>d==null?"—":(d>0?"+":"")+fmt(d)+"%";
+const choose=(node,values)=>{node.replaceChildren(); for(const [key,name] of values)node.add(new Option(name,key))};
+const suite=() => data[Number($("experiment").value)];
+choose($("experiment"),data.map((d,i)=>[i,d.name]));
+choose($("metric"),Object.entries(metrics).map(([k,v])=>[k,v[0]]));
+function reset(){choose($("task"),suite().cases.map((c,i)=>[i,c.name]));draw()}
+function draw(){
+ const d=suite(),c=d.cases[Number($("task").value)],k=$("metric").value,[name,unit,sign]=metrics[k];
+ $("note").textContent=d.note;$("raw").href=d.label+".csv";$("heading").textContent=name+" · "+unit;
+ $("caption").textContent=(sign===1?"Higher is faster or more frequent. ":sign===-1?"Lower is better. ":"")+(k==="stage"||k==="sync"?"Means use the logged request averages. ":"")+(k==="first_ms"?"Whole sweeps report the mean of their requests. ":"")+"Each row is one pair.";
+ const A=c.rows.filter(r=>!r.arm),B=c.rows.filter(r=>r.arm);
+ const a=A.map(r=>r[k]),b=B.map(r=>r[k]),n=a.length,all=[...a,...b],goal=["decode","effective","answer_rate"].includes(k)?200:0;
+ const av=a.filter(Number.isFinite),bv=b.filter(Number.isFinite);
+ if(av.length!==n||bv.length!==n){$("plot").textContent="Metric unavailable for one or more requests.";for(const id of ["a","b","delta","spread","rows"])$(id).textContent="";return}
+ const diffs=a.map((x,i)=>x?100*(b[i]/x-1):null);
+ $("a").textContent=fmt(median(a));$("b").textContent=fmt(median(b));
+ $("delta").textContent=change(diffs.includes(null)?null:diffs.reduce((x,y)=>x+y,0)/n);
+ const W=Math.max(270,$("plot").clientWidth),dense=W<580,R=dense?38:42,L=dense?28:70,P=dense?23:28,H=n*(2*P+5)+39,source=Math.max(...all,goal,0.01),scale=Math.pow(10,Math.floor(Math.log10(source))-1),max=Math.ceil(source/scale)*scale,x=v=>L+v/max*(W-L-R-21);
+ let s='<svg role="img" aria-label="Original and local measurements by paired block, data in the following table" viewBox="0 0 '+W+' '+H+'">';
+ const text=(x,y,t,fill="#52665f",anchor="start",size=12)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'">'+t+'</text>';
+ for(let i=0;i<5;i++){const v=max*i/4,px=x(v);s+='<path d="M'+px+' 26V'+(H-2)+'" stroke="#e0e8e4"/>';if(i%2===0&&(!goal||Math.abs(x(goal)-px)>54))s+=text(px,17,fmt(v),"#51635d","middle",11)}
+ if(goal){s+='<path d="M'+x(goal)+' 22V'+(H-4)+'" stroke="#aa6123" stroke-width="1.5" stroke-dasharray="4 4"/>';s+=text(x(goal),17,"200 goal","#86470f","middle",11)}
+ let body="";
+ for(let i=0;i<n;i++){
+   const y=31+i*(2*P+5);
+   s+=text(0,y+P+2,(dense?"":"Pair ")+(i+1),"#334d47");
+   for(const [j,v,col] of [[0,a[i],"#345899"],[1,b[i],"#00734e"]]){
+     const top=y+P*j;
+     s+='<rect x="'+L+'" y="'+top+'" width="'+Math.max(0,x(v)-L)+'" height="'+(P-6)+'" rx="2" fill="'+col+'"/>';
+     s+=text(x(v)+4,top+P-11,fmt(v),col,"start",dense?10:12);
+   }
+   const slot=r=>r.slots+" · "+r.mode;
+   body+='<tr><td>'+(i+1)+'</td><td class="left">'+fmt(a[i])+'</td><td class="right">'+fmt(b[i])+'</td><td>'+change(diffs[i])+'</td><td>'+slot(A[i])+'</td><td>'+slot(B[i])+'</td><td>'+(c.rows[2*i].arm?"Local":"Original")+'</td></tr>';
+ }
+ $("plot").innerHTML=s+"</svg>";$("rows").innerHTML=body;
+ const span=a=>fmt(Math.min(...a))+"–"+fmt(Math.max(...a));
+ $("spread").textContent="Original range "+span(a)+" · Local range "+span(b)+(goal?" · Local runs at or above 200 were "+b.filter(x=>x>=200).length+" of "+b.length:"");
+}
+$("experiment").onchange=reset;$("task").onchange=draw;$("metric").onchange=draw;window.addEventListener("resize",draw);reset();
+const session=/*SESSION*/;
+if(session){
+ const rows=session.cycle,el=$("cycles"),slider=$("cursor");
+ $("endurance").hidden=false;
+ slider.max=rows.length;
+ $("timeNote").textContent=fmt(session.all.generated)+" generated tokens · "+fmt(session.all.pooled_decode)+" tokens/s during decode · "+fmt(session.all.pooled_request)+" tokens/s including the prompt. No five-request cycle held 200 tokens/s.";
+ const drawSession=()=>{
+  const W=el.clientWidth,H=215,L=36,S=W-L-15,n=rows.length,i=Number(slider.value)-1,r=rows[i],
+  x=j=>L+j*S/(n-1),y=t=>21+(200-t)*6.4;
+  let g='<svg role="img" aria-label="Tokens per second over 20 cycles. Select a cycle below for details." viewBox="0 0 '+W+' '+H+'">';
+  for(const t of [175,180,185,190,195,200]){
+   const c=t===200?"#a1591b":"#536762";
+   g+='<text x="0" y="'+(y(t)+4)+'" fill="'+c+'" font-size="12">'+t+'</text><path d="M'+L+' '+y(t)+'H'+(W-7)+'" stroke="'+(t===200?c:'#dbe3df')+'" stroke-dasharray="'+(t===200?'5 3':'0')+'"/>';
+  }
+  g+='<path d="M'+x(i)+' 13V187" stroke="#828c88"/>';
+  for(const [key,c,dash] of [["pooled_decode","#00734e","0"],["pooled_request","#345899","5 3"]]){
+   g+='<polyline stroke="'+c+'" fill="none" stroke-width="2.3" stroke-dasharray="'+dash+'" points="'+rows.map((z,j)=>x(j)+','+y(z[key])).join(' ')+'"/>';
+   for(let j=0;j<n;j++)g+='<circle cx="'+x(j)+'" cy="'+y(rows[j][key])+'" r="'+(i===j?5:2.6)+'" fill="'+c+'"/>';
+  }
+  for(const k of [1,5,10,15,20])g+='<text text-anchor="middle" x="'+x(k-1)+'" y="205" font-size="12" fill="#435a52">'+k+'</text>';
+  el.innerHTML=g+'</svg>';
+  $("reading").textContent="Cycle "+(i+1)+" of "+n+" · "+fmt(r.generated)+" tokens · "+fmt(r.pooled_decode)+" decode tokens/s · "+fmt(r.pooled_request)+" tokens/s including prompt · "+fmt(r.wall_s)+" s total · "+fmt(r.worst_gap_ms)+" ms longest gap";
+  el.onclick=e=>{slider.value=1+Math.round((e.clientX-el.getBoundingClientRect().left-L)*(n-1)/S);drawSession()};
+ };
+ slider.oninput=drawSession;window.addEventListener("resize",drawSession);drawSession();
+}
+</script></body></html>

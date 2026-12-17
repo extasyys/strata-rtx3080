@@ -1,0 +1,5 @@
+LocalAI PLE split active, 5312620 checksums, small batch <=16
+strata generate: expert cache 3356 slots, 3.70 GiB of VRAM; policy is
+strata generate: resident RAM mode: 9.72 GiB of experts in RAM (page-locked), 3356 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)
+strata serve: prompt 126051 tokens = 0 reused + 126051 read in 31265 ms (4031.7 tok/s), 85 generated in 525 ms (162.0 tok/s), drafts accepted 50 of 62, 6 checkpoints
+LocalAI PLE primary=21683 secondary=351668 retries=0

@@ -1,0 +1,3235 @@
+{
+  "engine_sha": "18E63895F153C15CAE50B7D3A0186E4AC5A59C1148D687B37A93CD2A366A18DE",
+  "limit": 8192,
+  "cycles": 20,
+  "requests": 100,
+  "seconds": 834.36,
+  "generated": 151376,
+  "same_process": true,
+  "complete": 100,
+  "checks": 100,
+  "usage_match": true,
+  "faults": 0,
+  "requests_detail": [
+    {
+      "case": "lookup",
+      "cycle": 0,
+      "worst_gap_ms": 95.1349,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 91.7957,
+      "finish": "tool_calls",
+      "wall_ms": 660.331,
+      "first_ms": 460.1187,
+      "events": 10,
+      "raw_hash": "48a1972a443fc9d5458eb3271474fef173385a499a26c2348b0a2d5e9871dfba",
+      "request_sha": "d2b9693a9ec179fe034af4073dbdd908cd042316265109bbab7ce72638c84ada",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        10838,
+        10867
+      ],
+      "vram_mib": [
+        9623.03125,
+        9623.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 0,
+      "worst_gap_ms": 33.4162,
+      "gap_count": 17,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 30.9839,
+      "finish": "stop",
+      "wall_ms": 358.849,
+      "first_ms": 221.9274,
+      "events": 18,
+      "raw_hash": "3c989e64543fee5db312b1b2c2dbe2897de840ef0fd5eddf597b603b9b6f133f",
+      "request_sha": "770d2a7afcf1625d559608c7655a91b5908da426f65e5173b001609fc220f314",
+      "tokens": 22,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        10867,
+        10937
+      ],
+      "vram_mib": [
+        9623.03125,
+        9625.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 0,
+      "worst_gap_ms": 47.5786,
+      "gap_count": 2659,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 17.7586,
+      "finish": "stop",
+      "wall_ms": 13432.317,
+      "first_ms": 246.3756,
+      "events": 2660,
+      "raw_hash": "e9fbc6ee382d7577f674046ffee9c3303936fcf3ff6f378c9a400fdb71caa78b",
+      "request_sha": "547c572c7997a65c84ee3c5cd342f275e4e1bbaa07632e8dc755efbee6d1e05e",
+      "tokens": 2761,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 5330,
+      "check": true,
+      "rss_mib": [
+        10937,
+        10966
+      ],
+      "vram_mib": [
+        9625.03125,
+        9625.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 0,
+      "worst_gap_ms": 29.2624,
+      "gap_count": 464,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.1047,
+      "finish": "stop",
+      "wall_ms": 2656.181,
+      "first_ms": 296.19,
+      "events": 465,
+      "raw_hash": "4135142eef71cc20402b92d7f178e6a05b85109b657fed27945e37e8d40965f7",
+      "request_sha": "a058e0c8862ea6b9f2e1b63637277eedbe13a3d0faa50927320ae33a25030f6e",
+      "tokens": 484,
+      "prompt": 70,
+      "reused": 0,
+      "answer_chars": 1095,
+      "check": true,
+      "rss_mib": [
+        10966,
+        10976
+      ],
+      "vram_mib": [
+        9625.03125,
+        9625.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 0,
+      "worst_gap_ms": 32.6725,
+      "gap_count": 2704,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.7003,
+      "finish": "stop",
+      "wall_ms": 15463.585,
+      "first_ms": 210.3212,
+      "events": 2705,
+      "raw_hash": "69bfe570190bb19ac706b852ae38751f98ed7c331183264c37165ad9e3b27657",
+      "request_sha": "e6e73e80617f3b06f4d561dc1bd4970a3b1ad54d1ceaa366c8179f68e81e635e",
+      "tokens": 2768,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 4552,
+      "check": true,
+      "rss_mib": [
+        10976,
+        11007
+      ],
+      "vram_mib": [
+        9625.03125,
+        9625.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 1,
+      "worst_gap_ms": 58.6983,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 57.0451,
+      "finish": "tool_calls",
+      "wall_ms": 448.814,
+      "first_ms": 314.0925,
+      "events": 10,
+      "raw_hash": "1af59a5f51b7f2d1795226fcaeeef53ab22ce593da12474b17a9c6fdba1fa69f",
+      "request_sha": "55c343e84383600dc43392f8e9a06fe563ec326dd7720d146d2bdc71a9f8e1e7",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11007,
+        11008
+      ],
+      "vram_mib": [
+        9625.03125,
+        9625.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 1,
+      "worst_gap_ms": 20.5457,
+      "gap_count": 14,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 20.3174,
+      "finish": "stop",
+      "wall_ms": 311.616,
+      "first_ms": 208.8522,
+      "events": 15,
+      "raw_hash": "529685401cdc03ff534c8e65af1e5eb1c4c035b62eca41ffccb9547bc1fd5e62",
+      "request_sha": "51a888408e7a3e61d139bdbcfad5290262149b21a4fc7b93a668b25f57cb90df",
+      "tokens": 19,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        11008,
+        11071
+      ],
+      "vram_mib": [
+        9625.03125,
+        9625.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 1,
+      "worst_gap_ms": 44.9898,
+      "gap_count": 2688,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 18.4051,
+      "finish": "stop",
+      "wall_ms": 13765.483,
+      "first_ms": 254.6813,
+      "events": 2689,
+      "raw_hash": "25c220529c60dc2fda092997ecd07fc068987a21ce820f61ee87114afe843de5",
+      "request_sha": "0adc4e3661099d8da52dea0aa78623192e363d9ed8bab7a2122ea250a5c20a88",
+      "tokens": 2775,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 4339,
+      "check": true,
+      "rss_mib": [
+        11071,
+        11013
+      ],
+      "vram_mib": [
+        9625.03125,
+        9627.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 1,
+      "worst_gap_ms": 22.0912,
+      "gap_count": 487,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.5681,
+      "finish": "stop",
+      "wall_ms": 2666.902,
+      "first_ms": 222.2693,
+      "events": 488,
+      "raw_hash": "884a6a9efdac23ffe161032356c94b0098eb04a13b62649e7d10d82aa1c518eb",
+      "request_sha": "591c97cedd41f2ee80e19a414967b96f31c722dccdf4db237e8919d2e65d6416",
+      "tokens": 516,
+      "prompt": 70,
+      "reused": 0,
+      "answer_chars": 1116,
+      "check": true,
+      "rss_mib": [
+        11013,
+        11013
+      ],
+      "vram_mib": [
+        9627.03125,
+        9627.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 1,
+      "worst_gap_ms": 38.4923,
+      "gap_count": 2924,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.8767,
+      "finish": "stop",
+      "wall_ms": 16872.936,
+      "first_ms": 195.811,
+      "events": 2925,
+      "raw_hash": "758baf13c5394654045b1fb2896e40d376f12b0c5e2989afda142aa6e1be4ea7",
+      "request_sha": "50b7855af6dae4b6c2c1e125ef914b906f452b3a0c152810a60c89c49e0a0c38",
+      "tokens": 2972,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 4036,
+      "check": true,
+      "rss_mib": [
+        11013,
+        11017
+      ],
+      "vram_mib": [
+        9627.03125,
+        9627.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 2,
+      "worst_gap_ms": 62.8523,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 62.1153,
+      "finish": "tool_calls",
+      "wall_ms": 496.531,
+      "first_ms": 345.1697,
+      "events": 10,
+      "raw_hash": "20063b12200d31bb21291c890923302d8f7b9f33cb15cc74fc1248b88b45b61d",
+      "request_sha": "354d51c9b7c552c25f63f6c470056b4d27cdd303788526f20d897d46c2668baa",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11017,
+        11017
+      ],
+      "vram_mib": [
+        9627.03125,
+        9627.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 2,
+      "worst_gap_ms": 19.5798,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 19.3527,
+      "finish": "stop",
+      "wall_ms": 337.998,
+      "first_ms": 193.9792,
+      "events": 19,
+      "raw_hash": "8496cd9b61cce2ac339accaf6b8d3c5b0b1c01d2d191fcf419cb85aa75957b6d",
+      "request_sha": "a8799f22c658363dd8fde84ab265fe870a9a6c14674b592c108bf68e8dcaba11",
+      "tokens": 23,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        11017,
+        11080
+      ],
+      "vram_mib": [
+        9627.03125,
+        9627.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 2,
+      "worst_gap_ms": 39.787,
+      "gap_count": 2878,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.7538,
+      "finish": "stop",
+      "wall_ms": 14738.235,
+      "first_ms": 238.0242,
+      "events": 2879,
+      "raw_hash": "475af877316474915326372f47198d1c62abcc33cfb5bc7501e5af6fde574137",
+      "request_sha": "1f2202a1d52f347c7772bcd496187a6ff2fc3958431516cedf2872c047f7aedd",
+      "tokens": 2976,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 4772,
+      "check": true,
+      "rss_mib": [
+        11080,
+        11018
+      ],
+      "vram_mib": [
+        9627.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 2,
+      "worst_gap_ms": 21.6784,
+      "gap_count": 552,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.4591,
+      "finish": "stop",
+      "wall_ms": 2954.031,
+      "first_ms": 208.2901,
+      "events": 553,
+      "raw_hash": "bcd40e2a89e1c8ed061f8d25e6c60a71783ce1d9623427a62a9af7bd76f18c40",
+      "request_sha": "6a9d5deb999ca487c89b0f27809bab8149b3220640bb842299177a3a62472859",
+      "tokens": 577,
+      "prompt": 70,
+      "reused": 0,
+      "answer_chars": 1030,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 2,
+      "worst_gap_ms": 32.1671,
+      "gap_count": 3829,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.7377,
+      "finish": "stop",
+      "wall_ms": 22616.368,
+      "first_ms": 248.2254,
+      "events": 3830,
+      "raw_hash": "b2e9f0c5b1f7fe75bc43e6eb03525bc80192379fdcb0f1fe380eeee6442bb653",
+      "request_sha": "1400d3e4c416450fea649d053515c77fb67d86a75882a24be67b52f2dcfea95e",
+      "tokens": 3900,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 5454,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 3,
+      "worst_gap_ms": 64.7315,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 62.7649,
+      "finish": "tool_calls",
+      "wall_ms": 461.898,
+      "first_ms": 317.6977,
+      "events": 10,
+      "raw_hash": "375e833ebef15b8d4e3283a94a6fb2dd686fbf176354df969b9935915c69b90a",
+      "request_sha": "48a334f977aba3db42a8db71a44b6ed6d6582401cd513219debc555614407dda",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 3,
+      "worst_gap_ms": 19.801,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 19.5929,
+      "finish": "stop",
+      "wall_ms": 350.812,
+      "first_ms": 199.7335,
+      "events": 19,
+      "raw_hash": "e9e628f0b181bca977c84177751098597b0d76fb3d77374dd00e31709d887e78",
+      "request_sha": "c45671709401b36fcde604b5df770bc8fa1e299e09b65ea4b9ed166f718d05f8",
+      "tokens": 23,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11081
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 3,
+      "worst_gap_ms": 45.181,
+      "gap_count": 2431,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 21.3752,
+      "finish": "stop",
+      "wall_ms": 12434.426,
+      "first_ms": 236.7001,
+      "events": 2432,
+      "raw_hash": "8da217ffdb5a967db07f7d2c7a0dbfb59bd429f51f858da3a8df70f05ff0930d",
+      "request_sha": "b69b2c81ac3439c3435c9a15a97c1cdaddb152366b2d3ab7466a3e749506f151",
+      "tokens": 2523,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 4167,
+      "check": true,
+      "rss_mib": [
+        11081,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 3,
+      "worst_gap_ms": 34.9085,
+      "gap_count": 586,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 17.7152,
+      "finish": "stop",
+      "wall_ms": 3135.983,
+      "first_ms": 195.901,
+      "events": 587,
+      "raw_hash": "438534802051f3813b57bfbdeb0a3d13be799c8135e003163b0c55aedb2e58a6",
+      "request_sha": "bf3936fca36de472cd37478c06dbaef7a226c89828e8ac2d22b40d9222c1dcdf",
+      "tokens": 611,
+      "prompt": 71,
+      "reused": 0,
+      "answer_chars": 1311,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 3,
+      "worst_gap_ms": 35.5013,
+      "gap_count": 3037,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.0234,
+      "finish": "stop",
+      "wall_ms": 17612.533,
+      "first_ms": 198.004,
+      "events": 3038,
+      "raw_hash": "24e06a43ba99e4accf47a793b3495b0f509077f77cdc246409c68192e4faf265",
+      "request_sha": "9b19f69fe9d0906ff6ae3ef86e70eb792f67d468d3853df6e69d0cd465920cb8",
+      "tokens": 3106,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 4440,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 4,
+      "worst_gap_ms": 90.3745,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 86.3232,
+      "finish": "tool_calls",
+      "wall_ms": 510.203,
+      "first_ms": 342.2408,
+      "events": 10,
+      "raw_hash": "80949889f81ffb817729e168db4c26ccffb798f29f68e439589a55a61b7ba5bb",
+      "request_sha": "a02e60add1a64ad31e7428930e11c23689566de8a596940a5e8b703370cac07c",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 4,
+      "worst_gap_ms": 35.0342,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 32.2817,
+      "finish": "stop",
+      "wall_ms": 359.34,
+      "first_ms": 221.6842,
+      "events": 19,
+      "raw_hash": "8d63c42186494902defb3175d458f988f6c75512396cfbb898de295b0cb84edc",
+      "request_sha": "e74fc90f9ade903b8813ed12bac8568fac6468d4c0b653b9633cb94fb4599e94",
+      "tokens": 23,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11081
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 4,
+      "worst_gap_ms": 43.2985,
+      "gap_count": 3026,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.9934,
+      "finish": "stop",
+      "wall_ms": 15351.353,
+      "first_ms": 247.7939,
+      "events": 3027,
+      "raw_hash": "dc6b657e9f12f914beba7087d83de3f677c450266e1933d39a06af434da4ff79",
+      "request_sha": "3db3035725b9d29d67899b881dab3050ce5b8f2465f2351efca0cbda26fe27a4",
+      "tokens": 3128,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 4841,
+      "check": true,
+      "rss_mib": [
+        11081,
+        11018
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 4,
+      "worst_gap_ms": 42.9091,
+      "gap_count": 627,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 18.7373,
+      "finish": "stop",
+      "wall_ms": 3322.128,
+      "first_ms": 208.7635,
+      "events": 628,
+      "raw_hash": "fb70292116b23bf298a1d0d20af92f29376f4ed66381a7fa45213a87223e2f1a",
+      "request_sha": "e4f9aefba9e8e70009f06288726dd4516b8733c4d722209919673efd065f4de3",
+      "tokens": 649,
+      "prompt": 71,
+      "reused": 0,
+      "answer_chars": 1182,
+      "check": true,
+      "rss_mib": [
+        11018,
+        11019
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 4,
+      "worst_gap_ms": 36.3337,
+      "gap_count": 3276,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.1194,
+      "finish": "stop",
+      "wall_ms": 19510.316,
+      "first_ms": 215.1859,
+      "events": 3277,
+      "raw_hash": "b92c4bb17a9efc72b3b50ee85ded515586d4fc19d12fd41be8e8a5e1fd158d8e",
+      "request_sha": "de32a5fe99f3199f5bfa9eca33c182d8935a9944ec767134b46329cd7ffb6ae1",
+      "tokens": 3349,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 5274,
+      "check": true,
+      "rss_mib": [
+        11019,
+        11019
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 5,
+      "worst_gap_ms": 71.7171,
+      "gap_count": 14,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 70.3415,
+      "finish": "tool_calls",
+      "wall_ms": 521.097,
+      "first_ms": 272.5694,
+      "events": 15,
+      "raw_hash": "4fac8acc317902ef5996e22ddb3daa16bf8a4ec725f7f387923110c572db89eb",
+      "request_sha": "485f01b0f6de489d7d17f83af8f4840e1f63b0a4b67a408dd57741ea07643e57",
+      "tokens": 38,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11019,
+        11019
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 5,
+      "worst_gap_ms": 38.0124,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 35.0964,
+      "finish": "stop",
+      "wall_ms": 341.525,
+      "first_ms": 177.0154,
+      "events": 19,
+      "raw_hash": "9833f2d8ed852f15f5b8e684515d85ee611fbfbaba8bcf999d567e16db101bf5",
+      "request_sha": "762171e88abab82ccef198b166500b350d21fae00b1405f6ef7040edb885e001",
+      "tokens": 23,
+      "prompt": 281,
+      "reused": 192,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        11019,
+        11082
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 5,
+      "worst_gap_ms": 46.9897,
+      "gap_count": 2377,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.9634,
+      "finish": "stop",
+      "wall_ms": 12015.717,
+      "first_ms": 265.1401,
+      "events": 2378,
+      "raw_hash": "d9df37cec5329e5fd8ac93b1ee6a0b3f2acfc82d5ea46be12ef584783701ae68",
+      "request_sha": "e35eebbb5681b9d24123c055fbffcc0ebdec22b4705427751166583b5b3b069d",
+      "tokens": 2461,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 3944,
+      "check": true,
+      "rss_mib": [
+        11082,
+        11019
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 5,
+      "worst_gap_ms": 22.3593,
+      "gap_count": 432,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.4253,
+      "finish": "stop",
+      "wall_ms": 2401.544,
+      "first_ms": 211.4834,
+      "events": 433,
+      "raw_hash": "25891b9f550527c50ad13564896cc89e4fd2896c412e05c1195d5514f737e8c4",
+      "request_sha": "faec7fb0c0edaa059fdd118d6c0bf1752b90f88ec196a426b5329d3c0b801fca",
+      "tokens": 454,
+      "prompt": 71,
+      "reused": 0,
+      "answer_chars": 903,
+      "check": true,
+      "rss_mib": [
+        11019,
+        11019
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 5,
+      "worst_gap_ms": 38.9207,
+      "gap_count": 5801,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.1337,
+      "finish": "stop",
+      "wall_ms": 33653.259,
+      "first_ms": 199.246,
+      "events": 5802,
+      "raw_hash": "decbccd57352568546d9d0f2a49bf9106abb1cf5f129ffe27b4b68c94c305703",
+      "request_sha": "507c4b529670ef9b84f8500ca488abbf92baa770bd609f87eb155edd1f5c0949",
+      "tokens": 5918,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 8944,
+      "check": true,
+      "rss_mib": [
+        11019,
+        11020
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 6,
+      "worst_gap_ms": 68.6217,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 66.1365,
+      "finish": "tool_calls",
+      "wall_ms": 459.364,
+      "first_ms": 316.9161,
+      "events": 10,
+      "raw_hash": "7fe2744247261716f6356a32f6e8a19c536089fd26c5c8bb5ff11f509752cdd0",
+      "request_sha": "222a12fa3b54b392d363bd00c792823f3a4664870378fdcf918f7475c2080472",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11020,
+        11020
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 6,
+      "worst_gap_ms": 24.3367,
+      "gap_count": 11,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 23.884,
+      "finish": "stop",
+      "wall_ms": 283.092,
+      "first_ms": 223.467,
+      "events": 12,
+      "raw_hash": "63e6f649de3cbdb43a048dcec701cfb09644bc3b4867cd6d58367ded561c99fe",
+      "request_sha": "df0ac2b88d5bbe8daf405711de10dcf6c6ae9e031fc1bfa6012257ccbbe43237",
+      "tokens": 14,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 34,
+      "check": true,
+      "rss_mib": [
+        11020,
+        11083
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": true
+    },
+    {
+      "case": "code",
+      "cycle": 6,
+      "worst_gap_ms": 64.7396,
+      "gap_count": 2304,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 23.7253,
+      "finish": "stop",
+      "wall_ms": 11769.026,
+      "first_ms": 243.7709,
+      "events": 2305,
+      "raw_hash": "d1d37c80199daf0209a7ace95b47468c366831364882387aed1dd91687a5d659",
+      "request_sha": "5742f5bab351f8eef7ef630f809a2db7a6255153b091eea15e4b88fe617665d5",
+      "tokens": 2384,
+      "prompt": 60,
+      "reused": 0,
+      "answer_chars": 4265,
+      "check": true,
+      "rss_mib": [
+        11083,
+        11020
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 6,
+      "worst_gap_ms": 31.21,
+      "gap_count": 574,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 17.0847,
+      "finish": "stop",
+      "wall_ms": 3057.987,
+      "first_ms": 208.7922,
+      "events": 575,
+      "raw_hash": "87329845f0fa14c41ceb7a70db1d926a8b1abf68085b856f03bd58660dba6235",
+      "request_sha": "95f45f09e39367fc3d44808ef0a9ea2d45872fbd9f1deffbca5ef431efdd7da3",
+      "tokens": 598,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1153,
+      "check": true,
+      "rss_mib": [
+        11020,
+        11020
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 6,
+      "worst_gap_ms": 33.634,
+      "gap_count": 4175,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.8547,
+      "finish": "stop",
+      "wall_ms": 24535.055,
+      "first_ms": 201.5732,
+      "events": 4176,
+      "raw_hash": "63ea8b9741976a11ca0659b64361d5fe0f39f4c6862ca4df148d565109e62fee",
+      "request_sha": "cac796b010ad31163d4c5cfe206d02eb397bd6f8494036fd040eceb061a225e5",
+      "tokens": 4257,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 6910,
+      "check": true,
+      "rss_mib": [
+        11020,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 7,
+      "worst_gap_ms": 57.3987,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 57.331,
+      "finish": "tool_calls",
+      "wall_ms": 499.012,
+      "first_ms": 349.1378,
+      "events": 10,
+      "raw_hash": "0ee9db012ec510e89335d73726fd94b2043cdb4d61f90c0d25f90d29d18d55dd",
+      "request_sha": "d7a37db314db4a18ffae1286c84657203985a2936d1121c04e3379a22370dec2",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 7,
+      "worst_gap_ms": 21.1586,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 20.7478,
+      "finish": "stop",
+      "wall_ms": 350.412,
+      "first_ms": 198.1543,
+      "events": 19,
+      "raw_hash": "b39d6aacd0ee6161ae68d7cdd567830267101786f0b1a26429e42ca29ee5d8d1",
+      "request_sha": "b72a5372565775db678502b0d649f4ed70719db1812793304fbcbf4208405699",
+      "tokens": 23,
+      "prompt": 281,
+      "reused": 228,
+      "answer_chars": 46,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 7,
+      "worst_gap_ms": 45.6474,
+      "gap_count": 4423,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.5236,
+      "finish": "stop",
+      "wall_ms": 21882.552,
+      "first_ms": 230.3923,
+      "events": 4424,
+      "raw_hash": "764134f55994b2768ac3e4b45cf4f8f6e5298fedaec675cba05e0ebe33e4c947",
+      "request_sha": "b6e8831fe77c79068adb6cea1c2a015429f5e40cfcf631a70613e9553e5925ec",
+      "tokens": 4540,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 5552,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 7,
+      "worst_gap_ms": 21.4293,
+      "gap_count": 587,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.5913,
+      "finish": "stop",
+      "wall_ms": 2968.707,
+      "first_ms": 216.3385,
+      "events": 588,
+      "raw_hash": "877a7e86d8ebcb288bebf95daa0ae193ec731836c80d62e803a91ccdfb58d412",
+      "request_sha": "bed4d7577758589e2469ca63fc74842aba2c73ea3c0d1b835016c2730f9619cf",
+      "tokens": 610,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1064,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 7,
+      "worst_gap_ms": 35.8006,
+      "gap_count": 5283,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.57,
+      "finish": "stop",
+      "wall_ms": 30987.936,
+      "first_ms": 200.0843,
+      "events": 5284,
+      "raw_hash": "7ec8bbd2970c45d58d736657c2b0a54bf4a0d1aeae31757e5d0a1345cf16beea",
+      "request_sha": "6cf7a29818b537afc167a658228259d8c57729b78f88f85c0c0c1e581be3fdd4",
+      "tokens": 5387,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 7146,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 8,
+      "worst_gap_ms": 68.8537,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 66.4273,
+      "finish": "tool_calls",
+      "wall_ms": 469.769,
+      "first_ms": 325.0742,
+      "events": 10,
+      "raw_hash": "0ccaeec2952cfcd900e748df8e22e4ab4fc4ba8fa4b04b9b4b5499893fd751bd",
+      "request_sha": "425d21301d491bdd31afed2b75d3969ca8a8308949d96bc77b0803a357b3ad94",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 8,
+      "worst_gap_ms": 33.9567,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 31.4369,
+      "finish": "stop",
+      "wall_ms": 401.327,
+      "first_ms": 211.0241,
+      "events": 20,
+      "raw_hash": "6abe2c1a94cb3d68f11062c3c85fee15625ca0ef280f5a160c7a35a404c81b3d",
+      "request_sha": "d5f0e17382125b3f4be402d40904511cb7c043ffbe1feac2a1375da8023a101c",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 8,
+      "worst_gap_ms": 39.4208,
+      "gap_count": 3053,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.3732,
+      "finish": "stop",
+      "wall_ms": 15761.188,
+      "first_ms": 232.765,
+      "events": 3054,
+      "raw_hash": "b732fabcd3f6e613b45e1bc148f78caa6f895592a84f128a05261de74589a6ae",
+      "request_sha": "f361cc13d33e1334d5652e4b4fc4a3c7a9532a0f73d0c9433e6bee594a581550",
+      "tokens": 3151,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 5188,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 8,
+      "worst_gap_ms": 22.2906,
+      "gap_count": 657,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.4972,
+      "finish": "stop",
+      "wall_ms": 3345.094,
+      "first_ms": 210.8558,
+      "events": 658,
+      "raw_hash": "74b89f1deeafc1ba611d4a3944d58c295b992dcacf28637c7aa10ac7fc643937",
+      "request_sha": "2b131d7f2694466397c3888a5a40105497841dfb969de2cffd395484e006e73d",
+      "tokens": 683,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1354,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 8,
+      "worst_gap_ms": 34.1727,
+      "gap_count": 2951,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.0428,
+      "finish": "stop",
+      "wall_ms": 17352.145,
+      "first_ms": 198.3675,
+      "events": 2952,
+      "raw_hash": "76e0e2c8dffca0d87fc00f8205a50257cf735f0017b8ef0943ee86836d26e496",
+      "request_sha": "61f77ca7aa7c6a5ac462770a6a5708a2e39ae11ab146ed255c8e752bd618581a",
+      "tokens": 3019,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 4481,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 9,
+      "worst_gap_ms": 69.4485,
+      "gap_count": 14,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 67.7565,
+      "finish": "tool_calls",
+      "wall_ms": 488.684,
+      "first_ms": 254.4719,
+      "events": 15,
+      "raw_hash": "9f0e827fd0c108d175b86fbf16c0c733fcc6d2a8537d0b5472c46d37b3facd92",
+      "request_sha": "c14961ecf44fb34f21924cfbfccf0611eb0512c4b685fc63fd283125cb6ebf03",
+      "tokens": 38,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 9,
+      "worst_gap_ms": 18.154,
+      "gap_count": 15,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 17.6629,
+      "finish": "stop",
+      "wall_ms": 286.222,
+      "first_ms": 190.9257,
+      "events": 16,
+      "raw_hash": "d4184e763aa2238ab14918d587fa4cd3110cd60cef9017ca9ed25a91c839f23e",
+      "request_sha": "27ccdd1ca26746baf15a42ff07ac332e8daf1c092ccce0f58b693c4b2123f432",
+      "tokens": 18,
+      "prompt": 282,
+      "reused": 192,
+      "answer_chars": 35,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": true
+    },
+    {
+      "case": "code",
+      "cycle": 9,
+      "worst_gap_ms": 52.6311,
+      "gap_count": 2700,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.7087,
+      "finish": "stop",
+      "wall_ms": 13892.035,
+      "first_ms": 247.9914,
+      "events": 2701,
+      "raw_hash": "9151da60411014f350dab33b9a3a309ae861080ec5e54f41416067e1f3993f11",
+      "request_sha": "e1dfac10d8bd573ad94a4d5b279d330ebaa3ea9a8d3e5ad271e2d786880ac5c6",
+      "tokens": 2794,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 4954,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 9,
+      "worst_gap_ms": 20.7202,
+      "gap_count": 611,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.535,
+      "finish": "stop",
+      "wall_ms": 3091.337,
+      "first_ms": 221.0684,
+      "events": 612,
+      "raw_hash": "a44acaeb43cb022dc8dfbd8496e780b77ac10eadac1ea6174799ce89488a0854",
+      "request_sha": "c36cef91c595ecd39c386a76d9b20481fb9daa7e37e9287f65c41968c9a543b5",
+      "tokens": 637,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1186,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 9,
+      "worst_gap_ms": 32.7623,
+      "gap_count": 3267,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.2294,
+      "finish": "stop",
+      "wall_ms": 19682.944,
+      "first_ms": 202.019,
+      "events": 3268,
+      "raw_hash": "04cec64c8e547a5745082a4f3821feaa03081fc158d6ec03c5b7f8ce4d04aea5",
+      "request_sha": "83df03ad226d2b778ec3b03f50ef97f09396b150f8de3d8995fc3c8d4dc86e66",
+      "tokens": 3340,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 5300,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 10,
+      "worst_gap_ms": 64.8467,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 62.9635,
+      "finish": "tool_calls",
+      "wall_ms": 468.227,
+      "first_ms": 321.2657,
+      "events": 10,
+      "raw_hash": "9ada7fc4020e2252940956e2267f65ebaaad2567914cc2bdb576e6e280519e03",
+      "request_sha": "6c411285fdfea23c52d621126edac9d6acdaa70928994e0b0808effd63c54a32",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 10,
+      "worst_gap_ms": 20.9927,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 20.5694,
+      "finish": "stop",
+      "wall_ms": 353.237,
+      "first_ms": 203.4874,
+      "events": 20,
+      "raw_hash": "c9b0ea1c33dde5f4daa84a9d10f68e1b4c5dfc3f22b79e82540c02642ccaaf07",
+      "request_sha": "7bce7b8588c9c8f3b9485a6eed705935431a06fb3b545b0fffeb06dc23791bb2",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 10,
+      "worst_gap_ms": 41.4925,
+      "gap_count": 3019,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.7957,
+      "finish": "stop",
+      "wall_ms": 15256.808,
+      "first_ms": 272.6682,
+      "events": 3020,
+      "raw_hash": "d46a6497e39c2d02fef8ca1397810b4813c8df4c873d7b3d426cb551ce2acae7",
+      "request_sha": "f32cebd3fca619ae50c34039c2946a35bee4b5329f4ddbb0d3b46a4647bc3c00",
+      "tokens": 3120,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 5151,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 10,
+      "worst_gap_ms": 21.0634,
+      "gap_count": 631,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.3542,
+      "finish": "stop",
+      "wall_ms": 3277.276,
+      "first_ms": 223.6624,
+      "events": 632,
+      "raw_hash": "0f944f3dd997b978ed00f18b7c454c79f6adc46d99d686e7fa62cf15e508b483",
+      "request_sha": "fa2d2788a9e5bff91d774bd9bc4a33acf0e00bacb7b48e6b04d70a323a4d9d67",
+      "tokens": 661,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1288,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 10,
+      "worst_gap_ms": 42.7795,
+      "gap_count": 3891,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.1558,
+      "finish": "stop",
+      "wall_ms": 22942.765,
+      "first_ms": 237.8391,
+      "events": 3892,
+      "raw_hash": "86e1b5a278158c3b6fdc6d85de435db14c9dac31e0fb5d774e41181606148b11",
+      "request_sha": "a277b33d52e2e58158e3915b5d6549870b9694fa4abe4f8e79709c2dc58ca91c",
+      "tokens": 3969,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 6270,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 11,
+      "worst_gap_ms": 76.9575,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 73.8655,
+      "finish": "tool_calls",
+      "wall_ms": 490.02,
+      "first_ms": 339.1784,
+      "events": 10,
+      "raw_hash": "6155eaa4f68ae8ecea5f470102174a80b82dadcbcf0f5b5fac96c6f34a426a47",
+      "request_sha": "20b2494b901f6f009eb710ea21a82c07017604c95ff0c7511df6639e5ad159c6",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 11,
+      "worst_gap_ms": 33.4178,
+      "gap_count": 15,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 31.5394,
+      "finish": "stop",
+      "wall_ms": 346.101,
+      "first_ms": 204.7432,
+      "events": 16,
+      "raw_hash": "ff6e33f0925f8bf7de4713bf1348c9055d60eff7772efec3fe4e85591e460788",
+      "request_sha": "62bc2da81723f7698fcd54b6f375ac851222500bf41aa7b8286b0bc40379feca",
+      "tokens": 18,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 35,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": true
+    },
+    {
+      "case": "code",
+      "cycle": 11,
+      "worst_gap_ms": 44.4261,
+      "gap_count": 2694,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.2878,
+      "finish": "stop",
+      "wall_ms": 13688.312,
+      "first_ms": 241.1827,
+      "events": 2695,
+      "raw_hash": "de60b4253971f158b56131e74d0fe6f3b8034af455358c26ad7579ae6c716e96",
+      "request_sha": "caf46f160a1c0df8bee5fee92ed914bf5b0f2b963ecffe3f017623776c179c24",
+      "tokens": 2780,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 4121,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 11,
+      "worst_gap_ms": 22.8954,
+      "gap_count": 547,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.4324,
+      "finish": "stop",
+      "wall_ms": 2816.522,
+      "first_ms": 207.76,
+      "events": 548,
+      "raw_hash": "6522c08b2f81528e4f9e8029ff93de6b28c64744adf470dd331bb5b6583fa46a",
+      "request_sha": "bcb14c2d50e83f301d57e6d21c450809458ee9410e4e5eccaf8c9a102427171a",
+      "tokens": 572,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1074,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 11,
+      "worst_gap_ms": 30.6721,
+      "gap_count": 3750,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.691,
+      "finish": "stop",
+      "wall_ms": 21861.337,
+      "first_ms": 194.0835,
+      "events": 3751,
+      "raw_hash": "b3f48c06a72de01ef1b01b301fbe3d240ab7f0d760747f0101beb80fcfcd9c5d",
+      "request_sha": "11ea24f5717b355b4829364e3c2ab7aac3b8c841179694d13400b27675d6fec2",
+      "tokens": 3840,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 6210,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 12,
+      "worst_gap_ms": 68.4128,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 65.9925,
+      "finish": "tool_calls",
+      "wall_ms": 477.509,
+      "first_ms": 334.857,
+      "events": 10,
+      "raw_hash": "9a1ea0c40b233e9a5b66a13663c7662796da70f60e0a4be27a94cef6e357e0cf",
+      "request_sha": "f0a63d186804bd1853dde6babf482698f815aa5124dec0c6af8d035712369662",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 12,
+      "worst_gap_ms": 34.486,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 31.9108,
+      "finish": "stop",
+      "wall_ms": 397.954,
+      "first_ms": 213.1995,
+      "events": 20,
+      "raw_hash": "f69fb566569791b8fe8b42ee6abb772f4ede48166132ebbd2b223ce12060bffb",
+      "request_sha": "84ea6a9b943ac11de3eb62ff3146da927a664efad46712ee9fedf2e9cbee4da4",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 12,
+      "worst_gap_ms": 43.1398,
+      "gap_count": 2918,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.055,
+      "finish": "stop",
+      "wall_ms": 14601.336,
+      "first_ms": 245.3751,
+      "events": 2919,
+      "raw_hash": "0dae06abd16865578b65b058c1417511ac77b30184eb3e0a74f8a6beda1ee46b",
+      "request_sha": "5f5ed2a41e818d4f78dc83b20adc75217893233e2bff088c3616c0a2242e0443",
+      "tokens": 3022,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 5186,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 12,
+      "worst_gap_ms": 39.6433,
+      "gap_count": 627,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.1022,
+      "finish": "stop",
+      "wall_ms": 3352.956,
+      "first_ms": 220.5122,
+      "events": 628,
+      "raw_hash": "190a55ad8993bbc77b70e4894a3a516736ddc7f6a87e8155303a143f7f897c49",
+      "request_sha": "97ec9393d6c91a336b1612840858e2e4f2c79c88365aaf22d3ab020027bd8ea1",
+      "tokens": 653,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1337,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 12,
+      "worst_gap_ms": 40.7463,
+      "gap_count": 4072,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.7837,
+      "finish": "stop",
+      "wall_ms": 23660.38,
+      "first_ms": 212.1052,
+      "events": 4073,
+      "raw_hash": "a6427f80d589922df0c3601c0d3e60e8f72e7aad73ccb8f306b23193c1ab7e31",
+      "request_sha": "629a19040acc3ca48cd41f827ff1ab474380920da15a460617378cb243b8081f",
+      "tokens": 4174,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 7313,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 13,
+      "worst_gap_ms": 75.9842,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 72.7445,
+      "finish": "tool_calls",
+      "wall_ms": 471.663,
+      "first_ms": 324.1236,
+      "events": 10,
+      "raw_hash": "a5aed2f41073ff2eec679d5badf31ae3f5e5d94736306e277fd330678460d0d5",
+      "request_sha": "40b05f072efd04a58a9869e2d5d10860bed741b42eb37e1d806a912280ae3d35",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 13,
+      "worst_gap_ms": 34.2137,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 31.4776,
+      "finish": "stop",
+      "wall_ms": 354.905,
+      "first_ms": 197.8973,
+      "events": 20,
+      "raw_hash": "929c644c71c817de8f56fb21977b5d02b4ee54e4b49aa87fb0d6ae2d6db30fba",
+      "request_sha": "ad8816c4a76bd9f3d3698abbf97022939d52980eb4e524a7be5d2e9fee934669",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 13,
+      "worst_gap_ms": 41.4828,
+      "gap_count": 2688,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.9865,
+      "finish": "stop",
+      "wall_ms": 13745.024,
+      "first_ms": 239.2819,
+      "events": 2689,
+      "raw_hash": "a347b5d4b123a0b888cb8a3d1afd5b11568550cacbac0e4a855d797732e52924",
+      "request_sha": "d08e646b7d47ba7ecfaa2a94e62b87fb8604e413ba3f9ea209e5e6dbb048957c",
+      "tokens": 2814,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 5364,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 13,
+      "worst_gap_ms": 25.2701,
+      "gap_count": 442,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 18.076,
+      "finish": "stop",
+      "wall_ms": 2446.265,
+      "first_ms": 223.6023,
+      "events": 443,
+      "raw_hash": "c878bec75a4e804946cd660fee215b06830e4b493002a64e253a706845511a37",
+      "request_sha": "473e47ddfe95d44137f33fb3e69ac912006f9e784cb4c55a53ff472e20692a5f",
+      "tokens": 465,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 834,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 13,
+      "worst_gap_ms": 34.3113,
+      "gap_count": 4644,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 14.0818,
+      "finish": "stop",
+      "wall_ms": 27236.392,
+      "first_ms": 212.7295,
+      "events": 4645,
+      "raw_hash": "a5c327fe633c9ca809ddf4560500fe740cf58f3c49102fed0179471e3fe18e12",
+      "request_sha": "0d72cf75970693de52208dbedba45e487960581b60dcce358c6336336087c898",
+      "tokens": 4740,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 7090,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 14,
+      "worst_gap_ms": 70.0927,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 67.4663,
+      "finish": "tool_calls",
+      "wall_ms": 460.427,
+      "first_ms": 316.864,
+      "events": 10,
+      "raw_hash": "d91591d5ed62f85a2b9e4f8154829aba5dfa0fd1e6c180c3e7d4749dbaab19d4",
+      "request_sha": "792819065f64c2f5b3c8a2db791e9f6d105c76dcc8a202b658ce5a366059a5ad",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 14,
+      "worst_gap_ms": 33.4632,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 30.8835,
+      "finish": "stop",
+      "wall_ms": 368.892,
+      "first_ms": 200.8208,
+      "events": 19,
+      "raw_hash": "12ec9c2ccd12cc4158b8c90f6ddf3eac0e97413a48e4e167c53c46d2b047e2bc",
+      "request_sha": "74319176a9f19d481a08bb6ed0ec946400ea05cbc2d0fab37c8c8e81a4503c4f",
+      "tokens": 23,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 14,
+      "worst_gap_ms": 39.1352,
+      "gap_count": 2286,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.4987,
+      "finish": "stop",
+      "wall_ms": 11982.247,
+      "first_ms": 229.3801,
+      "events": 2287,
+      "raw_hash": "b3e7cda0747a8562d0d3a7f683222439da90092b2a913d591b8de6d774aa13b7",
+      "request_sha": "7df76c5a4474760527274047713155ee339e792ac8c4b2185740c2c754e9202a",
+      "tokens": 2396,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 5206,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 14,
+      "worst_gap_ms": 23.9901,
+      "gap_count": 594,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.1083,
+      "finish": "stop",
+      "wall_ms": 3073.377,
+      "first_ms": 223.9163,
+      "events": 595,
+      "raw_hash": "9f19ab1463e7a15e581cb0632bb31eb5e66a27cae81ed2ff233f79437767ccb6",
+      "request_sha": "38075cae785656265c2885b195e16c081f166618a76b20fe63ac54b1a615d8f7",
+      "tokens": 617,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 894,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 14,
+      "worst_gap_ms": 35.3903,
+      "gap_count": 6509,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.9911,
+      "finish": "stop",
+      "wall_ms": 37682.816,
+      "first_ms": 185.1767,
+      "events": 6510,
+      "raw_hash": "f9311b44a32d5bfff669a2d0890764a32fee63e885e34264cfb538b1c3c0c9ec",
+      "request_sha": "30ee1e18ae2ff214aca09e88ae1351d0d68ce759032aaddec7e090ad1be2e431",
+      "tokens": 6644,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 10385,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 15,
+      "worst_gap_ms": 59.6472,
+      "gap_count": 14,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 59.0592,
+      "finish": "tool_calls",
+      "wall_ms": 500.031,
+      "first_ms": 254.2484,
+      "events": 15,
+      "raw_hash": "a9bdd24794e7e178465e23461c2d65b9c4a35d59785f5619202f7d6a549f2e98",
+      "request_sha": "5074b58981b197aaadce2ce3b74661627775f2f986ed85273f33c759c0804ae3",
+      "tokens": 38,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 15,
+      "worst_gap_ms": 21.6007,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 21.2077,
+      "finish": "stop",
+      "wall_ms": 359.86,
+      "first_ms": 192.8126,
+      "events": 20,
+      "raw_hash": "e5e022b19f79c6a048e2657064726d771c3ef31f6f7b1d475e088d2c493f2e5f",
+      "request_sha": "ab06bd029d49e8322970797daf68d1cfa32613c5015e60bd41f7807b883a47e1",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 192,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 15,
+      "worst_gap_ms": 36.4728,
+      "gap_count": 2308,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.0702,
+      "finish": "stop",
+      "wall_ms": 11820.544,
+      "first_ms": 252.4461,
+      "events": 2309,
+      "raw_hash": "d83e6a278114f2e4bdf12d8fb6a9f6a88152767b403ab35e0e0bc0dfe5c779e3",
+      "request_sha": "a29329acd5db2cef04653ae59ba9b07318c04fe566fb868752e8ab71b36198fa",
+      "tokens": 2403,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 4589,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 15,
+      "worst_gap_ms": 18.4902,
+      "gap_count": 772,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.0835,
+      "finish": "stop",
+      "wall_ms": 3846.453,
+      "first_ms": 214.6655,
+      "events": 773,
+      "raw_hash": "a958612e9d2708b0ed5cba82e2a0826e8a842f6faa4f13081b0860dbc3e9720e",
+      "request_sha": "9ab013e768820fc90502220c8516f28ca4832cab7e4a36e3162f13e24642d8ba",
+      "tokens": 796,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1123,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 15,
+      "worst_gap_ms": 31.8657,
+      "gap_count": 5019,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.383,
+      "finish": "stop",
+      "wall_ms": 28762.372,
+      "first_ms": 198.1456,
+      "events": 5020,
+      "raw_hash": "b4bfcfea04095d795eebac1165cf653277ee92af0c036f35f6160d552bfed18e",
+      "request_sha": "159e944add478ec5f5642629c5d15ca7fb57b0360e44d179d61195c1d0bffc28",
+      "tokens": 5135,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 8202,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 16,
+      "worst_gap_ms": 70.5424,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 68.1163,
+      "finish": "tool_calls",
+      "wall_ms": 491.523,
+      "first_ms": 345.2947,
+      "events": 10,
+      "raw_hash": "670cad2a53f7904c866aa23a0eb76c5fe4f63ecbbd5f96ca07c71814290bd86e",
+      "request_sha": "d6eef5212cd73da5648d7943f42a022b262c911e30ef3920e235cc8d5be0671c",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 16,
+      "worst_gap_ms": 22.5402,
+      "gap_count": 12,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 21.8975,
+      "finish": "stop",
+      "wall_ms": 290.879,
+      "first_ms": 221.1281,
+      "events": 13,
+      "raw_hash": "35e6099355d9e7c0eacc91eb243bca583d10eade34f344de3644726fbccce9d2",
+      "request_sha": "7d68e51780ab6e4f204e35d7d854260743b31643f81d40d31e37e79744c78b8b",
+      "tokens": 15,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 35,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": true
+    },
+    {
+      "case": "code",
+      "cycle": 16,
+      "worst_gap_ms": 41.5097,
+      "gap_count": 2439,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.0709,
+      "finish": "stop",
+      "wall_ms": 12588.741,
+      "first_ms": 250.4419,
+      "events": 2440,
+      "raw_hash": "a330a81f2785adbfad2d0360bc47c3f9654bbca30d845c33b8be749618d01540",
+      "request_sha": "ccd38fecaf8de5f575f58c9a94f629b8375005b5403fa308b8765e29ecd6ca06",
+      "tokens": 2537,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 4899,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 16,
+      "worst_gap_ms": 23.3484,
+      "gap_count": 772,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.2679,
+      "finish": "stop",
+      "wall_ms": 3863.888,
+      "first_ms": 236.4929,
+      "events": 773,
+      "raw_hash": "0f6a67a204cf110ee146812b4a00199cfc7804898a0d29081eb2ce333385df47",
+      "request_sha": "8cc5b55974377d7a74d98c1fcda8dcd96194bc929f1fd21f47a58b799102a30b",
+      "tokens": 797,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1209,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 16,
+      "worst_gap_ms": 31.9583,
+      "gap_count": 3044,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.9741,
+      "finish": "stop",
+      "wall_ms": 17671.443,
+      "first_ms": 194.3182,
+      "events": 3045,
+      "raw_hash": "354c7bf6d66117fe5cfd865cbfbd5b6032c03f8e542464ff18de9b6771576283",
+      "request_sha": "a4eae0cd5fb18e9c0edfd9174728a779fb89a58a8ddb151b5ef129703e40e228",
+      "tokens": 3091,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 4046,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 17,
+      "worst_gap_ms": 73.2168,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 70.461,
+      "finish": "tool_calls",
+      "wall_ms": 471.033,
+      "first_ms": 320.6286,
+      "events": 10,
+      "raw_hash": "f334f3bce3fb59c8952f85c68a267c77791e1c50f16e78570ce823a89112844f",
+      "request_sha": "a5a3948d77cd5675399e612a989095fdd8d21b90f501622d1a962b58a61e41d8",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 17,
+      "worst_gap_ms": 33.4998,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 31.1026,
+      "finish": "stop",
+      "wall_ms": 375.172,
+      "first_ms": 199.9014,
+      "events": 20,
+      "raw_hash": "c1654a907d3e24ec722748cf32497b76cc2dfd3324619fbd54b5c45db4d3402c",
+      "request_sha": "5f2a5b2330b1184bc630fee981fb18bbabdaae15f29ae097f0d65bd440c031bd",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 17,
+      "worst_gap_ms": 50.3294,
+      "gap_count": 2521,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.2907,
+      "finish": "stop",
+      "wall_ms": 13250.549,
+      "first_ms": 254.602,
+      "events": 2522,
+      "raw_hash": "9756d72345a11d27f3584973290e3ac25837a1c489578e554709656bbc241ada",
+      "request_sha": "e08579e34420fa9a1c8a83cd0e197ce39c57eb31326c59ab04821f7a38090730",
+      "tokens": 2618,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 4785,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 17,
+      "worst_gap_ms": 22.5978,
+      "gap_count": 501,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.8693,
+      "finish": "stop",
+      "wall_ms": 2589.086,
+      "first_ms": 210.7298,
+      "events": 502,
+      "raw_hash": "edb9c6d853d2118caaa6ff9c5554a73819dcb62e152d737c42e132b235cb4541",
+      "request_sha": "8bfbb9edb9ce1478e4593c7712131fbc0830d2f797d874a5b4d412ab3e30db24",
+      "tokens": 523,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 940,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 17,
+      "worst_gap_ms": 41.7962,
+      "gap_count": 2968,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.9838,
+      "finish": "stop",
+      "wall_ms": 17058.821,
+      "first_ms": 194.9548,
+      "events": 2969,
+      "raw_hash": "29a6e58e08510849d23657625280bd3816a5c5af2f7148e4eb4c902c721e3c6f",
+      "request_sha": "aa7c7cb0fcbd9052ba6cbe7cf6f4736ba82a5490619ad2844811298141aa0f21",
+      "tokens": 3035,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 5491,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 18,
+      "worst_gap_ms": 69.9774,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 67.4031,
+      "finish": "tool_calls",
+      "wall_ms": 460.566,
+      "first_ms": 315.2094,
+      "events": 10,
+      "raw_hash": "bd9cbe2f49aeb0bbc264777519abaa444e28e2c1ee46c3970df0d85b6031b164",
+      "request_sha": "686eeef7351d53554047a78b0a27897ff91c6df54165f9926c8da5b2af03baf7",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 18,
+      "worst_gap_ms": 37.1728,
+      "gap_count": 18,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 35.1596,
+      "finish": "stop",
+      "wall_ms": 358.337,
+      "first_ms": 199.2868,
+      "events": 19,
+      "raw_hash": "54d1c7db19d8346316614df370fc231496e38ec1693f9891c31593291e8075c4",
+      "request_sha": "b7fda0b14385f3dee6755310afa1d5c984ad58d3942fe3e794d38dbc1908a602",
+      "tokens": 23,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 18,
+      "worst_gap_ms": 43.7629,
+      "gap_count": 2325,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.3683,
+      "finish": "stop",
+      "wall_ms": 11899.934,
+      "first_ms": 241.9787,
+      "events": 2326,
+      "raw_hash": "02813e823ec99c904a6df976b2062444241636d44fa8c45323cb650f82d5f9ef",
+      "request_sha": "4f936c9f04af49213bef19ae762effd9972d4056c5b4665d7d1095bb6ae93f8a",
+      "tokens": 2420,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 4103,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 18,
+      "worst_gap_ms": 32.1053,
+      "gap_count": 584,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 15.4924,
+      "finish": "stop",
+      "wall_ms": 3042.587,
+      "first_ms": 209.5064,
+      "events": 585,
+      "raw_hash": "b69e91138ba1d5a803622eddc80bacc4aaf76e610966ed3b257d7442d35fa0f6",
+      "request_sha": "d4fe0e533cd2c6570cdcbb108c55cba103dda09c2ac843277c09c3b57b89dc07",
+      "tokens": 611,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 1130,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 18,
+      "worst_gap_ms": 40.344,
+      "gap_count": 3987,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.8803,
+      "finish": "stop",
+      "wall_ms": 23857.823,
+      "first_ms": 198.7927,
+      "events": 3988,
+      "raw_hash": "bafe86cd512f5f4411881a86c90909ffb697d0955f7bac59df91ca5197890a24",
+      "request_sha": "78cefc18f7b37e0e1e3ad374d79203b4db71bb3fba104427f0a570e0a4d0b52d",
+      "tokens": 4054,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 6558,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lookup",
+      "cycle": 19,
+      "worst_gap_ms": 66.4021,
+      "gap_count": 9,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 65.3888,
+      "finish": "tool_calls",
+      "wall_ms": 493.855,
+      "first_ms": 340.6891,
+      "events": 10,
+      "raw_hash": "9d5db16a5591eab743037b437cc09d7b703622881a3e9bfdb0f4b4b820a9ba80",
+      "request_sha": "57313ad55ebe17bd70cd12e01c4436ac1cca4bf530f675a6d7f622349f03de10",
+      "tokens": 33,
+      "prompt": 196,
+      "reused": 0,
+      "answer_chars": 0,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "result",
+      "cycle": 19,
+      "worst_gap_ms": 38.0746,
+      "gap_count": 19,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 34.7539,
+      "finish": "stop",
+      "wall_ms": 361.605,
+      "first_ms": 201.2219,
+      "events": 20,
+      "raw_hash": "a23dee204b8100c5d22737b40ead6404c7dd0e5123b7b2dc38b445d14e66f822",
+      "request_sha": "4834fe892b9a691eb4ffce8ae595b3bfe435533411a472b73ae7a57adaacb1bc",
+      "tokens": 24,
+      "prompt": 282,
+      "reused": 228,
+      "answer_chars": 47,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11084
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ],
+      "raw_json": false
+    },
+    {
+      "case": "code",
+      "cycle": 19,
+      "worst_gap_ms": 44.038,
+      "gap_count": 3301,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 16.2191,
+      "finish": "stop",
+      "wall_ms": 16732.535,
+      "first_ms": 243.9786,
+      "events": 3302,
+      "raw_hash": "142b099665c0baa39ebde20377a418303804d49a988d0130b3df647be5d1741d",
+      "request_sha": "8981fd2e71e53daf394830559daf6846864ee84e68cd354defac195bba5a89bd",
+      "tokens": 3453,
+      "prompt": 61,
+      "reused": 0,
+      "answer_chars": 6640,
+      "check": true,
+      "rss_mib": [
+        11084,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "reason",
+      "cycle": 19,
+      "worst_gap_ms": 24.9002,
+      "gap_count": 554,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 20.1184,
+      "finish": "stop",
+      "wall_ms": 2905.04,
+      "first_ms": 207.0349,
+      "events": 555,
+      "raw_hash": "6acbd55ecf97b01ef19ea865a6560dc534ab5c8a0bc554902f432ed9ea83fc06",
+      "request_sha": "1a86f242e81f0bf3cf74adb5ffdc61cf7ad28be01ceb4446959a214cd3a8794c",
+      "tokens": 578,
+      "prompt": 72,
+      "reused": 0,
+      "answer_chars": 869,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    },
+    {
+      "case": "lt",
+      "cycle": 19,
+      "worst_gap_ms": 35.1923,
+      "gap_count": 4336,
+      "ge_100ms": 0,
+      "ge_250ms": 0,
+      "gap_p99_ms": 13.6676,
+      "finish": "stop",
+      "wall_ms": 25493.887,
+      "first_ms": 197.8455,
+      "events": 4337,
+      "raw_hash": "1754bfc6481824aa0e85ac2bba80e1249e492cdb7a485d52ff88c9352f2f43b3",
+      "request_sha": "d041f59054707cb849d62bbd281dfdeda811d0a864370360833161c6d34e532f",
+      "tokens": 4420,
+      "prompt": 75,
+      "reused": 0,
+      "answer_chars": 6508,
+      "check": true,
+      "rss_mib": [
+        11021,
+        11021
+      ],
+      "vram_mib": [
+        9631.03125,
+        9631.03125
+      ],
+      "memory_mhz": [
+        9361,
+        9361
+      ]
+    }
+  ]
+}

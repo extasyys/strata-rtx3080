@@ -1,0 +1,60 @@
+{
+  "base": "normalp_00_vendor-routes",
+  "sha256": {
+    "normalp_00_release-split-routes": "e637fd891d58237a0bd27eb9956588d5426a7147d313c95a225b4299dbca1e56",
+    "normalp_00_vendor-routes": "45f25265c5a896c7b735f907e16f5df4f5b91b1fd3f86683bfb3a58ea17997dd",
+    "normalp_00_vendor-routes-predict": "3f5446f60007063c65687d0aa83ee92f9edf848fc5f23b4e3ada60d116d14c4b"
+  },
+  "compare": {
+    "normalp_00_release-split-routes": {
+      "n0": 73080,
+      "n1": 74840,
+      "equal_records": 3733,
+      "first_difference": 3673,
+      "exact": false
+    },
+    "normalp_00_vendor-routes-predict": {
+      "n0": 73080,
+      "n1": 71080,
+      "equal_records": 4535,
+      "first_difference": 3673,
+      "exact": false
+    }
+  },
+  "policies": {
+    "windows": 648,
+    "routes": 584640,
+    "slots": 3773,
+    "records_per_window": {
+      "40": 121,
+      "80": 75,
+      "120": 425,
+      "160": 1,
+      "200": 5,
+      "480": 21
+    },
+    "hit_pct": {
+      "initial": 37.465,
+      "lru": 90.75,
+      "lfu": 81.862,
+      "layer_lfu": 81.437,
+      "decayed": 90.557,
+      "layer_decayed": 89.73
+    },
+    "promotions": {
+      "lru": 46455,
+      "lfu": 10470,
+      "layer_lfu": 10755,
+      "decayed": 40663,
+      "layer_decayed": 44056
+    },
+    "hindsight_static_pct": 83.87,
+    "next_window_prefetch": {
+      "proposed": 2024,
+      "used": 478,
+      "distinct_misses": 42687,
+      "precision": 0.23616600790513834,
+      "recall": 0.011197788553892286
+    }
+  }
+}

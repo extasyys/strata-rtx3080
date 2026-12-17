@@ -1,0 +1,5 @@
+Local gate {'id': 'qwen4-35b-a3b-gsq-rco-iq3_xxs', 'object': 'model', 'context_length': 131072, 'max_model_len': 131072}
+SSE 703 True
+Synthetic tool only {'name': 'lookup_record', 'arguments': '{"id":"A-17"}'}
+Long input {'prompt_tokens': 126051, 'completion_tokens': 85, 'total_tokens': 126136, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 80}} '**MAPLE**' 31.84 s
+Gate checks passed.

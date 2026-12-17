@@ -1,0 +1,1 @@
+Rollback copies passed selector creation, restore, second restore and later-edit preservation.
