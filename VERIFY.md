@@ -8,7 +8,7 @@ From the repository root, run with Python 3.11 or newer.
 python tests/check_evidence.py
 ```
 
-This recalculates pooled decode throughput, request throughput, total request time, and the largest streaming gap from the 12 process rows in the main comparison. It also checks the count and total tokens in all 100 endurance requests. The released evidence consists of derived measurements. Raw machine-wide ETW captures and original run logs were kept private.
+This recalculates pooled decode throughput, request throughput, total request time, and the largest streaming gap from the 12 process rows in the main comparison. It also checks the 546 per-request rows against the process and endurance records and recomputes the [reported peaks](PERFORMANCE.md). The released evidence consists of derived measurements. Raw machine-wide ETW captures and original run logs were kept private.
 
 ## Windows I/O checks without a GPU
 

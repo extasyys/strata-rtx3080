@@ -1,6 +1,18 @@
 # Strata inference optimization on an RTX 3080
 
-A systems performance case study by [mar0co](https://github.com/mar0co). I profiled 35B MoE inference on Windows, built a split-storage reader for the embedding table, and measured the tradeoff between generated-token throughput and request completion time. [Strata](https://github.com/Niko1221/Strata) is the upstream inference engine.
+A systems performance case study by [extasyys](https://github.com/extasyys). I profiled 35B MoE inference on Windows, built a split-storage reader for the embedding table, and measured both generated-token throughput and request completion time. [Strata](https://github.com/Niko1221/Strata) is the upstream inference engine. The [homelab project](https://github.com/extasyys/homelab-security-lab) documents the isolated agent VM and how it connected to the inference workstation.
+
+## Peak and sustained throughput
+
+| What the run measured | Generated tokens/s | Scope |
+|---|---:|---|
+| Highest measured decode rate | **234.26** | Experimental split reader with fused MoE combine. Capped at 640 tokens before a final answer. |
+| Released split reader peak | **232.49** | A reasoning request capped at 800 tokens before a final answer. |
+| Fastest completed answer with the split reader | **221.18** | One 637-token reasoning response during the 100-request session. |
+| 20 completed coding requests | **206.83 decode / 203.33 across requests** | All 20 reached 200 during decode. 17 reached 200 across request time. |
+| Complete 100-request session | **181.43 overall** | 151,376 generated tokens in 834.36 seconds, including prefill and time between requests. |
+
+[Throughput breakdown and per-request evidence](PERFORMANCE.md)
 
 ## Results
 
@@ -15,7 +27,7 @@ The matched comparison used six shuffled pairs of fresh processes, with five sco
 | Mean preparation time per verification window | 1.113 ms | **0.066 ms** |
 | Largest observed gap between stream payloads | 153.04 ms | **87.10 ms** |
 
-Decode throughput improved **10.3%** in the matched suite. The split build produced more reasoning and output tokens, and total request time stayed effectively flat. In a separate automatic-cache experiment, one split-reader gap reached 796.52 ms. A roughly 14-minute split-only run completed 100 requests at 181.43 generated tokens/s including prefill and time between requests. The mixed workload stayed below the 200 tokens/s target.
+Decode throughput improved **10.3%** in the matched suite. The split build produced more reasoning and output tokens, and total request time stayed effectively flat. In a separate automatic-cache experiment, one split-reader gap reached 796.52 ms. The mixed workload stayed below the 200 tokens/s target.
 
 ## How it works
 

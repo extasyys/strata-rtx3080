@@ -4,6 +4,7 @@ import csv
 import json
 import math
 import statistics
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -58,6 +59,64 @@ def verify_endurance():
           f"{generated / session['seconds']:.2f} tokens/s across the session")
 
 
+def verify_request_rates():
+    with (evidence / "request-rates.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    for row in rows:
+        row["generated"] = int(row["generated"])
+        row["decode_ms"] = int(row["decode_ms"])
+        row["wall_ms"] = float(row["wall_ms"])
+
+    processes = defaultdict(list)
+    for row in rows:
+        processes[row["process"]].append(row)
+    suites = "dailyfixedp daily finish steadyfull matrixp exactp normalp screen storage".split()
+    expected_processes = set()
+    for suite in suites:
+        summary = json.loads((evidence / f"{suite}.json").read_text(encoding="utf-8"))
+        for process in summary["processes"]:
+            label = process["label"]
+            group = processes[label]
+            assert len(group) == process["requests"], label
+            assert all(row["suite"] == suite and row["arm"] == process["arm"] for row in group), label
+            generated = sum(row["generated"] for row in group)
+            assert generated == process["generated"], label
+            assert math.isclose(sum(row["wall_ms"] for row in group) / 1000, process["wall_s"]), label
+            assert math.isclose(1000 * generated / sum(row["decode_ms"] for row in group),
+                                process["decode"]), label
+            expected_processes.add(label)
+    assert set(processes) == expected_processes | {"managed100"}
+    assert len(expected_processes) == 87 and len(rows) == 546
+    endurance = processes["managed100"]
+    session = json.loads((evidence / "managed100.json").read_text(encoding="utf-8"))
+    assert len(endurance) == len(session["requests_detail"]) == 100
+    for row, original in zip(endurance, session["requests_detail"]):
+        assert (row["case"], row["finish"], row["generated"], row["wall_ms"]) == (
+            original["case"], original["finish"], original["tokens"], original["wall_ms"])
+
+    def peak(label, group, denominator, expected):
+        def rate(row):
+            return 1000 * row["generated"] / row[denominator]
+
+        row = max(group, key=rate)
+        assert round(rate(row), 2) == expected, label
+        print(f"{label}: {rate(row):.2f} tokens/s, {row['process']} request {row['request']}, "
+              f"{row['generated']} generated tokens, finish={row['finish']}")
+        return row
+
+    split = [r for r in rows if r["arm"] == "release+split"]
+    vendor = [r for r in rows if r["arm"] == "vendor"]
+    completed_split = [r for r in split if r["finish"] == "stop"]
+    assert peak("Highest recorded decode", rows, "decode_ms", 234.26)["finish"] == "length"
+    assert peak("Released split-reader decode", split, "decode_ms", 232.49)["finish"] == "length"
+    peak("Completed split-reader decode", completed_split, "decode_ms", 221.18)
+    peak("Completed split-reader request throughput", completed_split, "wall_ms", 216.06)
+    assert peak("Vendor decode", vendor, "decode_ms", 227.47)["finish"] == "length"
+    peak("Completed vendor request throughput",
+         [r for r in vendor if r["finish"] == "stop"], "wall_ms", 218.10)
+
+
 if __name__ == "__main__":
     verify_matched()
     verify_endurance()
+    verify_request_rates()
